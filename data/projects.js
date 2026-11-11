@@ -15,14 +15,14 @@ window.PROJECTS = [
   {
     id: "haskell-rendering",
     title: "Path Tracer & Photon Mapper",
-    summary: "Dos técnicas de renderizado físicamente basado implementadas en Haskell, con estructuras de aceleración y documentación separada para cada parte.",
+    summary: "Un renderizador físicamente basado escrito en Haskell, con path tracing, photon mapping y render repartido entre varias máquinas.",
     category: "Carrera",
     year: 2024,
     format: "Página de proyecto",
     route: "/projects/unizar/haskell-rendering/",
     featured: 3,
     order: 2,
-    image: "/assets/haskell-render.jpg",
+    image: "/assets/haskell-card.jpg",
     technologies: ["Haskell", "Path Tracing", "Photon Mapping", "BVH", "KD-tree"]
   },
   {
@@ -207,6 +207,6 @@ window.PROJECTS = [
     order: 12,
     image: "/assets/zepp-dashboard-panel.png",
     demo: "/zepp-dashboard/",
-    technologies: ["Python", "SQLite", "FastAPI", "React", "Recharts"]
+    technologies: ["Python", "SQLite", "FastAPI", "React", "TypeScript", "Recharts"]
   }
 ];

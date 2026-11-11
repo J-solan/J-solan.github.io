@@ -4,9 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Un modelo de sensores SPAD integrado en Mitsuba 3 para estudiar cómo el ruido y las limitaciones del hardware cambian una captura de imagen transitoria.">
-    <meta name="theme-color" content="#f3eee4">
+    <meta name="theme-color" content="#f3f6f2">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>TFG · Simulación de sensores SPAD — Jorge Solán</title>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://j-solan.github.io/projects/unizar/tfg/">
+    <meta property="og:title" content="TFG · Simulación de sensores SPAD | Jorge Solán">
+    <meta property="og:description" content="Un modelo de sensores SPAD integrado en Mitsuba 3 para estudiar cómo el ruido y las limitaciones del hardware cambian una captura de imagen transitoria.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/tfg-social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>TFG · Simulación de sensores SPAD | Jorge Solán</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/data/projects.js" defer></script>
     <script src="/script.js" defer></script>
@@ -16,22 +22,22 @@
 
     <header class="site-header">
       <nav class="site-nav shell" aria-label="Navegación principal">
-        <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#carrera">carrera</a>
+          <span aria-current="page" style="--n: 9">tfg-spad</span>
+        </div>
         <div class="nav-links">
           <a href="/proyectos/" data-nav-projects>Proyectos</a>
           <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
         </div>
       </nav>
     </header>
 
     <main id="contenido">
       <article class="project-page shell">
-        <nav class="breadcrumbs" aria-label="Ruta del proyecto">
-          <a href="/proyectos/">proyectos</a><span aria-hidden="true">/</span>
-          <a href="/proyectos/#carrera">carrera</a><span aria-hidden="true">/</span>
-          <span aria-current="page">tfg-spad</span>
-        </nav>
-
         <header class="project-hero">
           <div>
             <div class="project-meta"><span>Carrera</span><span>2024</span></div>
@@ -41,8 +47,10 @@
           <aside class="project-facts" aria-label="Datos del proyecto">
             <p class="eyebrow">Ficha</p>
             <dl>
-              <div><dt>Formato</dt><dd>Página de proyecto</dd></div>
-              <div><dt>Tecnologías</dt><dd>Python · Mitsuba 3 · Dr.Jit · SPAD · NLOS</dd></div>
+              <div><dt>Tipo</dt><dd>Trabajo Fin de Grado, Universidad de Zaragoza</dd></div>
+              <div><dt>Duración</dt><dd>10 meses</dd></div>
+              <div><dt>Nota</dt><dd>9,0</dd></div>
+              <div><dt>Tecnologías</dt><dd><ul class="tech-list"><li>Python</li><li>Mitsuba 3</li><li>Dr.Jit</li><li>SPAD</li><li>NLOS</li></ul></dd></div>
             </dl>
           </aside>
         </header>
@@ -57,6 +65,7 @@
               <p class="eyebrow">En esta página</p>
               <ol>
                 <li><a href="#simulacion-real">Acercar la simulación al sensor real</a></li>
+                <li><a href="#aportacion">Qué aporté</a></li>
                 <li><a href="#modelo">Del sensor al modelo</a></li>
                 <li><a href="#comprobacion">Cómo lo comprobé</a></li>
               </ol>
@@ -88,7 +97,12 @@
                 <h2>Acercar la simulación al sensor real</h2>
                 <p>La imagen transitoria estudia cómo se propaga la luz con una resolución temporal muy alta. Una de sus aplicaciones es la imagen NLOS: intentar recuperar información de un objeto que no vemos directamente a partir de la luz que rebota por la escena.</p>
                 <p>El hardware capaz de registrar estas señales es caro, delicado y difícil de calibrar. Por eso es habitual trabajar con simulaciones, aunque una simulación ideal no refleja por sí sola todo lo que ocurre al capturar la señal. En este TFG modelé el comportamiento de un sensor SPAD para reducir esa distancia entre la señal simulada y la que produciría un sistema físico.</p>
-                <p>El trabajo duró diez meses y obtuvo una nota de 9,0.</p>
+              </section>
+
+              <section id="aportacion">
+                <h2>Qué aporté</h2>
+                <p>Mi parte fue que la simulación se pareciera a lo que mide un SPAD de verdad. Partí de artículos que explican cómo detecta los fotones el sensor, qué errores comete y con qué distribuciones aparecen, y llevé ese comportamiento a las simulaciones transitorias. Dicho de forma sencilla: le añadí a la simulación el ruido que mete el sensor real.</p>
+                <p>Con eso la señal simulada se parece más a la de una captura de verdad y se entiende mejor qué hace falta medir. También abre una vía para mejorar las imágenes: si sabes cómo se forma ese ruido, puedes intentar deshacerlo.</p>
               </section>
 
               <section id="modelo">
@@ -101,8 +115,14 @@
                 <h2>Cómo lo comprobé</h2>
                 <p>Usé escenas con línea de visión directa y sin ella. La Cornell Box sirve como entorno controlado para observar la forma del pulso y la respuesta del sensor; la configuración NLOS-Z permite estudiar el transporte indirecto y la pérdida de señal cuando el objeto queda oculto.</p>
                 <div class="project-media-grid">
-                  <img src="/assets/cornell-box.gif" width="389" height="389" loading="lazy" alt="Secuencia temporal de la escena Cornell Box usada para comprobar el modelo SPAD.">
-                  <img src="/assets/nlos-Z.gif" width="389" height="389" loading="lazy" alt="Secuencia temporal de la configuración NLOS-Z, con transporte de luz indirecto.">
+                  <figure>
+                    <video src="/assets/cornell-box.mp4" width="388" height="388" autoplay muted loop playsinline controls aria-label="Secuencia temporal de la escena Cornell Box usada para comprobar el modelo SPAD."></video>
+                    <figcaption><b>Fig. 1</b>Cornell Box, con línea de visión directa: sirve para ver la forma del pulso.</figcaption>
+                  </figure>
+                  <figure>
+                    <video src="/assets/nlos-Z.mp4" poster="/assets/nlos-Z-poster.jpg" width="388" height="388" autoplay muted loop playsinline controls aria-label="Secuencia temporal de la configuración NLOS-Z, con transporte de luz indirecto."></video>
+                    <figcaption><b>Fig. 2</b>NLOS-Z: el objeto queda oculto y solo llega luz indirecta.</figcaption>
+                  </figure>
                 </div>
                 <p>El resultado permite comparar el histograma ideal con la señal degradada por el modelo de captura y analizar cómo ese ruido afecta a las reconstrucciones NLOS. Las figuras, las comparativas y el desarrollo completo están en la memoria del proyecto.</p>
               </section>

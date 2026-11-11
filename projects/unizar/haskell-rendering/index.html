@@ -3,10 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Dos técnicas de renderizado físicamente basado implementadas en Haskell, con estructuras de aceleración y documentación separada.">
-    <meta name="theme-color" content="#f3eee4">
+    <meta name="description" content="Un renderizador físicamente basado escrito en Haskell, con path tracing, photon mapping y render repartido entre varias máquinas.">
+    <meta name="theme-color" content="#f3f6f2">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Path Tracer &amp; Photon Mapper — Jorge Solán</title>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://j-solan.github.io/projects/unizar/haskell-rendering/">
+    <meta property="og:title" content="Path Tracer &amp; Photon Mapper | Jorge Solán">
+    <meta property="og:description" content="Un renderizador físicamente basado escrito en Haskell, con path tracing, photon mapping y render repartido entre varias máquinas.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/haskell-parrot.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Path Tracer &amp; Photon Mapper | Jorge Solán</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/data/projects.js" defer></script>
     <script src="/script.js" defer></script>
@@ -16,36 +22,43 @@
 
     <header class="site-header">
       <nav class="site-nav shell" aria-label="Navegación principal">
-        <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#carrera">carrera</a>
+          <span aria-current="page" style="--n: 18">haskell-rendering</span>
+        </div>
         <div class="nav-links">
           <a href="/proyectos/" data-nav-projects>Proyectos</a>
           <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
         </div>
       </nav>
     </header>
 
     <main id="contenido">
       <article class="project-page shell">
-        <nav class="breadcrumbs" aria-label="Ruta del proyecto">
-          <a href="/proyectos/">proyectos</a><span aria-hidden="true">/</span>
-          <a href="/proyectos/#carrera">carrera</a><span aria-hidden="true">/</span>
-          <span aria-current="page">haskell-rendering</span>
-        </nav>
-
         <header class="project-hero">
           <div>
             <div class="project-meta"><span>Carrera</span><span>2024</span></div>
             <h1>Path Tracer &amp; Photon Mapper</h1>
-            <p class="project-deck">Dos técnicas de renderizado físicamente basado implementadas en Haskell, con estructuras de aceleración y documentación separada para cada parte.</p>
+            <p class="project-deck">Un renderizador físicamente basado escrito en Haskell, con path tracing, photon mapping y render repartido entre varias máquinas.</p>
           </div>
           <aside class="project-facts" aria-label="Datos del proyecto">
             <p class="eyebrow">Ficha</p>
             <dl>
-              <div><dt>Formato</dt><dd>Página de proyecto</dd></div>
-              <div><dt>Tecnologías</dt><dd>Haskell · Path Tracing · Photon Mapping · BVH · KD-tree</dd></div>
+              <div><dt>Asignatura</dt><dd>Informática Gráfica, 4.º de Ingeniería Informática (Unizar)</dd></div>
+              <div><dt>Equipo</dt><dd>Jorge Solán y Francisco Javier Pizarro</dd></div>
+              <div><dt>Duración</dt><dd>Unos seis meses</dd></div>
+              <div><dt>Tecnologías</dt><dd><ul class="tech-list"><li>Haskell</li><li>Path Tracing</li><li>Photon Mapping</li><li>BVH</li><li>KD-tree</li></ul></dd></div>
             </dl>
           </aside>
         </header>
+
+        <figure class="project-cover">
+          <img src="/assets/haskell-parrot.jpg" width="1200" height="670" alt="Render de una habitación con paredes moradas y amarillas, un fondo con un loro sobre un sol y dos esferas que reflejan la escena.">
+          <figcaption><b>Fig. 1</b>Una de las escenas finales: textura en la pared del fondo, esferas con reflexión y refracción y un suelo que refleja.</figcaption>
+        </figure>
 
         <div class="project-body-grid">
           <aside class="project-navigation">
@@ -59,6 +72,7 @@
                 <li><a href="#dos-formas">Dos formas de simular la luz</a></li>
                 <li><a href="#path-tracing">Path Tracing</a></li>
                 <li><a href="#photon-mapping">Photon Mapping</a></li>
+                <li><a href="#extras">Qué añadimos</a></li>
               </ol>
             </nav>
           </aside>
@@ -82,12 +96,12 @@
                 </a>
                 <a href="/assets/pathtracer.pdf">
                   <span class="resource-type" aria-hidden="true">pdf</span>
-                  <span><strong>Memoria del Path Tracer</strong><small>Documento del proyecto</small></span>
+                  <span><strong>Memoria del Path Tracer</strong><small>Teoría, parámetros y resultados · PDF de 1,6 MB</small></span>
                   <span aria-hidden="true">↗</span>
                 </a>
                 <a href="/assets/photonmapping.pdf">
                   <span class="resource-type" aria-hidden="true">pdf</span>
-                  <span><strong>Memoria del Photon Mapper</strong><small>Documento del proyecto</small></span>
+                  <span><strong>Memoria del Photon Mapper</strong><small>Teoría, parámetros y resultados · PDF de 1,4 MB</small></span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
@@ -97,7 +111,7 @@
               <section id="dos-formas">
                 <h2>Dos formas de simular la luz</h2>
                 <p>En este proyecto implementamos dos técnicas clásicas de síntesis de imagen: Path Tracing y Photon Mapping. La parte interesante fue llevarlas a Haskell y mantener una estructura suficientemente clara y eficiente para generar escenas con materiales difusos, especulares y refractivos.</p>
-                <p>El desarrollo ocupó unos seis meses. El programa genera imágenes PPM/BMP y cada una de las dos partes tiene su propia memoria, con la explicación matemática, los parámetros y los resultados completos.</p>
+                <p>El programa genera imágenes PPM/BMP y cada una de las dos partes tiene su propia memoria, con la explicación matemática, los parámetros y los resultados completos.</p>
               </section>
 
               <section id="path-tracing">
@@ -110,6 +124,16 @@
                 <h2>Photon Mapping</h2>
                 <p>El <em>photon mapper</em> añade una primera fase en la que se lanzan fotones desde las fuentes de luz y se guardan sus impactos con la energía asociada. Después se consulta esa información para estimar la energía que llega a cada zona de la escena.</p>
                 <p>Los fotones se organizan en un KD-tree, que permite buscar vecinos cercanos y calcular la densidad local. Esta técnica ayuda especialmente con fenómenos como las cáusticas, que pueden exigir muchas muestras con un <em>path tracer</em> puro. La solución combina ambas técnicas para resolver la iluminación directa e indirecta dentro del mismo renderizador.</p>
+              </section>
+
+              <section id="extras">
+                <h2>Qué añadimos</h2>
+                <p>Además de las dos técnicas, el renderizador lee mallas de triángulos en <code>.obj</code>, pone texturas en cualquier figura y puede repartir el render entre varios hilos o entre varias máquinas. También añadimos tres efectos extra:</p>
+                <div class="project-media-grid project-media-grid-3">
+                  <figure><img src="/assets/haskell-phong.jpg" width="553" height="556" loading="lazy" alt="Esfera rosa con un brillo especular dentro de una Cornell Box."><figcaption><b>Fig. 2</b>BRDF de Phong con el exponente ajustable.</figcaption></figure>
+                  <figure><img src="/assets/haskell-bump.jpg" width="557" height="321" loading="lazy" alt="Pared de ladrillo gris con relieve."><figcaption><b>Fig. 3</b>Bump mapping a partir de una textura.</figcaption></figure>
+                  <figure><img src="/assets/haskell-niebla.jpg" width="420" height="422" loading="lazy" alt="Escena oscura con una luz puntual y tres figuras dentro de una niebla."><figcaption><b>Fig. 4</b>Niebla homogénea, con el color y la cantidad de partículas configurables.</figcaption></figure>
+                </div>
               </section>
             </div>
           </div>

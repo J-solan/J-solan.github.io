@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Saca los datos de salud de una pulsera Amazfit de la nube de Zepp a una base SQLite propia, con una API y un panel web para verlos.">
-    <meta name="theme-color" content="#f3eee4">
+    <meta name="theme-color" content="#f3f6f2">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://j-solan.github.io/projects/personal/zepp-dashboard/">
-    <meta property="og:title" content="zepp-dashboard — Jorge Solán">
+    <meta property="og:title" content="zepp-dashboard | Jorge Solán">
     <meta property="og:description" content="Saca los datos de salud de una pulsera Amazfit de la nube de Zepp a una base SQLite propia, con una API y un panel web para verlos.">
     <meta property="og:image" content="https://j-solan.github.io/assets/zepp-dashboard-panel.png">
     <meta name="twitter:card" content="summary_large_image">
-    <title>zepp-dashboard — Jorge Solán</title>
+    <title>zepp-dashboard | Jorge Solán</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/data/projects.js" defer></script>
     <script src="/script.js" defer></script>
@@ -22,34 +22,33 @@
 
     <header class="site-header">
       <nav class="site-nav shell" aria-label="Navegación principal">
-        <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#personal">personal</a>
+          <span aria-current="page" style="--n: 15">zepp-dashboard</span>
+        </div>
         <div class="nav-links">
           <a href="/proyectos/" data-nav-projects>Proyectos</a>
           <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
         </div>
       </nav>
     </header>
 
     <main id="contenido">
       <article class="project-page shell">
-        <nav class="breadcrumbs" aria-label="Ruta del proyecto">
-          <a href="/proyectos/">proyectos</a><span aria-hidden="true">/</span>
-          <a href="/proyectos/#personal">personal</a><span aria-hidden="true">/</span>
-          <span aria-current="page">zepp-dashboard</span>
-        </nav>
-
         <header class="project-hero">
           <div>
             <div class="project-meta"><span>Personal</span><span>2026</span></div>
             <h1>zepp-dashboard</h1>
-            <p class="project-deck">Saca los datos de salud de una pulsera Amazfit de la nube de Zepp a una base SQLite propia, con una API y un panel web para verlos de manera personalizada.</p>
+            <p class="project-deck">Saca los datos de salud de una pulsera Amazfit de la nube de Zepp a una base SQLite propia, con una API y un panel web para verlos.</p>
           </div>
           <aside class="project-facts" aria-label="Datos del proyecto">
             <p class="eyebrow">Ficha</p>
             <dl>
-              <div><dt>Formato</dt><dd>Página de proyecto</dd></div>
               <div><dt>Licencia</dt><dd>MIT</dd></div>
-              <div><dt>Tecnologías</dt><dd>Python · SQLite · FastAPI · React · TypeScript · Recharts</dd></div>
+              <div><dt>Tecnologías</dt><dd><ul class="tech-list"><li>Python</li><li>SQLite</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Recharts</li></ul></dd></div>
             </dl>
           </aside>
         </header>
@@ -61,7 +60,7 @@
           </div>
           <a class="demo-preview" href="/zepp-dashboard/" target="_blank" rel="noopener">
             <img src="/assets/zepp-dashboard-panel.png" width="1440" height="1100" alt="Panel de zepp-dashboard con datos inventados del modo demo: indicadores del último día a la izquierda y once series de 30 días sobre un mismo eje temporal.">
-            <span class="demo-preview-label">Abrir la demo en vivo <span aria-hidden="true">↗</span><small>Python en WebAssembly · unos 9 MB la primera vez</small></span>
+            <span class="demo-preview-label">Abrir la demo en vivo <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span><small>Python en WebAssembly · unos 9 MB la primera vez</small></span>
           </a>
         </section>
 
@@ -92,7 +91,7 @@
                 </a>
                 <a href="/zepp-dashboard/" target="_blank" rel="noopener">
                   <span class="resource-type" aria-hidden="true">demo</span>
-                  <span><strong>Demo en vivo</strong><small>panel con datos inventados · corre en el navegador</small></span>
+                  <span><strong>Demo en vivo<span class="visually-hidden"> (se abre en una pestaña nueva)</span></strong><small>panel con datos inventados · corre en el navegador</small></span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
@@ -101,8 +100,8 @@
             <div class="project-prose prose">
               <section id="por-que">
                 <h2>Por qué lo hice</h2>
-                <p>Hago bastante deporte y me gusta poder jugar con los datos, al mirar diferentes modelos de pulseras vi que se podían sacar los datos de este tipo de pulseras y eso me daba muchas posibilidades.</p>
-                <p>Quería poder almacenar históricos, cotejarlos, compararlos, analizarlos y poder sincronizarlos con otras plataformas que la propia APP de Zepp no te deja de primeras. Zepp no tiene una API pública, así que tocó entender cómo habla su app con el servidor.</p>
+                <p>Hago bastante deporte y me gusta poder jugar con los datos. Al mirar diferentes modelos de pulsera vi que de este tipo se podían sacar los datos, y eso me daba muchas posibilidades.</p>
+                <p>Quería poder almacenar históricos, cotejarlos, compararlos, analizarlos y sincronizarlos con otras plataformas, cosas que la propia app de Zepp no permite. Zepp no tiene una API pública, así que tocó entender cómo habla su app con el servidor.</p>
               </section>
 
               <section id="capas">
@@ -130,6 +129,10 @@
             </div>
           </div>
         </div>
+
+        <nav class="project-switcher" aria-label="Continuar navegando por proyectos">
+          <a href="/projects/unizar/tfg/"><span>Siguiente proyecto</span><strong>TFG · Simulación de sensores SPAD</strong><b aria-hidden="true">→</b></a>
+        </nav>
       </article>
     </main>
 

@@ -4,9 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Web scraping de retrasos y cancelaciones de vuelos en los diez aeropuertos con más tráfico de España, cruzados con el clima de AEMET.">
-    <meta name="theme-color" content="#f3eee4">
+    <meta name="theme-color" content="#f3f6f2">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Tipología de datos · Práctica 1 — Jorge Solán</title>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://j-solan.github.io/projects/master/tipologia-datos/practica-1/">
+    <meta property="og:title" content="Tipología de datos · Práctica 1 | Jorge Solán">
+    <meta property="og:description" content="Web scraping de retrasos y cancelaciones de vuelos en los diez aeropuertos con más tráfico de España, cruzados con el clima de AEMET.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/tipologia-p1-proceso.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Tipología de datos · Práctica 1 | Jorge Solán</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/data/projects.js" defer></script>
     <script src="/script.js" defer></script>
@@ -16,22 +22,23 @@
 
     <header class="site-header">
       <nav class="site-nav shell" aria-label="Navegación principal">
-        <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#master">master</a>
+          <a href="/proyectos/#tipologia-datos">tipologia-datos</a>
+          <span aria-current="page" style="--n: 11">practica-1</span>
+        </div>
         <div class="nav-links">
           <a href="/proyectos/" data-nav-projects>Proyectos</a>
           <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
         </div>
       </nav>
     </header>
 
     <main id="contenido">
       <article class="project-page shell">
-        <nav class="breadcrumbs" aria-label="Ruta del proyecto">
-          <a href="/proyectos/">proyectos</a><span aria-hidden="true">/</span>
-          <a href="/proyectos/#tipologia-datos">master / tipologia-datos</a><span aria-hidden="true">/</span>
-          <span aria-current="page">practica-1</span>
-        </nav>
-
         <header class="project-hero">
           <div>
             <div class="project-meta"><span>Máster</span><span>2025</span></div>
@@ -41,10 +48,9 @@
           <aside class="project-facts" aria-label="Datos del proyecto">
             <p class="eyebrow">Ficha</p>
             <dl>
-              <div><dt>Formato</dt><dd>Página de proyecto</dd></div>
               <div><dt>Asignatura</dt><dd>M2.851 Tipología y ciclo de vida de los datos</dd></div>
               <div><dt>Autores</dt><dd>Jorge Solán Morote y Javier Solís Ron</dd></div>
-              <div><dt>Tecnologías</dt><dd>Python · Selenium · BeautifulSoup · Requests · pandas</dd></div>
+              <div><dt>Tecnologías</dt><dd><ul class="tech-list"><li>Python</li><li>Selenium</li><li>BeautifulSoup</li><li>Requests</li><li>pandas</li></ul></dd></div>
             </dl>
           </aside>
         </header>

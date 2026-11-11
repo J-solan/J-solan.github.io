@@ -1,0 +1,5 @@
+# Los cuadernos del máster incluyen enunciados de la UOC: se piden fuera de los buscadores.
+User-agent: *
+Disallow: /projects/master/deep-learning/practica-
+Disallow: /projects/master/aprendizaje-automatico/pec-
+Disallow: /projects/master/analisis-estadistico/pec-

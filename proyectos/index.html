@@ -4,9 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Archivo de proyectos de carrera, del máster y personales de Jorge Solán.">
-    <meta name="theme-color" content="#f3eee4">
+    <meta name="theme-color" content="#f3f6f2">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <title>Proyectos — Jorge Solán</title>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://j-solan.github.io/proyectos/">
+    <meta property="og:title" content="Proyectos | Jorge Solán">
+    <meta property="og:description" content="Archivo de proyectos de carrera, del máster y personales de Jorge Solán.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/zepp-dashboard-panel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Proyectos | Jorge Solán</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/data/projects.js" defer></script>
     <script src="/script.js" defer></script>
@@ -16,10 +22,14 @@
 
     <header class="site-header">
       <nav class="site-nav shell" aria-label="Navegación principal">
-        <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <span aria-current="page" style="--n: 10">proyectos</span>
+        </div>
         <div class="nav-links">
           <a href="/proyectos/" data-nav-projects>Proyectos</a>
           <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
         </div>
       </nav>
     </header>
@@ -44,6 +54,14 @@
         </aside>
 
         <div class="archive-content">
+          <section class="archive-group repository-panel" id="personal" data-project-group hidden>
+            <div class="repo-toolbar">
+              <h2><span class="tree-folder" aria-hidden="true"></span> personal /</h2>
+              <span data-project-count></span>
+            </div>
+            <div class="project-list" data-project-list data-category="Personal" data-view="repository"></div>
+          </section>
+
           <section class="archive-group repository-panel" id="carrera" data-project-group>
             <div class="repo-toolbar">
               <h2><span class="tree-folder" aria-hidden="true"></span> carrera /</h2>
@@ -82,14 +100,6 @@
               <span data-project-count></span>
             </div>
             <div class="project-list" data-project-list data-category="Máster" data-subject="analisis-estadistico" data-view="repository"></div>
-          </section>
-
-          <section class="archive-group repository-panel" id="personal" data-project-group hidden>
-            <div class="repo-toolbar">
-              <h2><span class="tree-folder" aria-hidden="true"></span> personal /</h2>
-              <span data-project-count></span>
-            </div>
-            <div class="project-list" data-project-list data-category="Personal" data-view="repository"></div>
           </section>
 
           <noscript><p>El archivo necesita JavaScript para construir el listado de proyectos.</p></noscript>

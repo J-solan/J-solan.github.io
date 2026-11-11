@@ -12,18 +12,15 @@
     return node;
   }
 
-  function createProjectCard(project) {
+  function createProjectCard(project, index) {
     const article = element("article", "project-card");
 
     if (project.image) {
-      const media = element("a", "project-card-media");
-      media.href = project.route;
-      media.tabIndex = -1;
-      media.setAttribute("aria-hidden", "true");
+      const media = element("div", "project-card-media");
       const image = element("img");
       image.src = project.image;
       image.alt = "";
-      image.loading = "lazy";
+      if (index > 0) image.loading = "lazy";
       media.append(image);
       article.append(media);
     }
@@ -46,12 +43,13 @@
     }
 
     const links = element("div", "project-card-links");
+    // El enlace real es el del título, que cubre toda la tarjeta; esto es solo la pista visual.
     const callToAction = element(
-      "a",
+      "span",
       "project-cta",
       project.format === "Cuaderno HTML" ? "Abrir cuaderno" : "Ver proyecto"
     );
-    callToAction.href = project.route;
+    callToAction.setAttribute("aria-hidden", "true");
     const arrow = element("span", "", "→");
     arrow.setAttribute("aria-hidden", "true");
     callToAction.append(" ", arrow);
@@ -64,7 +62,7 @@
       demoLink.rel = "noopener";
       const demoArrow = element("span", "", "↗");
       demoArrow.setAttribute("aria-hidden", "true");
-      demoLink.append(" ", demoArrow);
+      demoLink.append(" ", demoArrow, element("span", "visually-hidden", " (se abre en una pestaña nueva)"));
       links.append(demoLink);
     }
 
@@ -123,7 +121,7 @@
     }
   }
 
-  const categoryOrder = ["Carrera", "Máster", "Personal"];
+  const categoryOrder = ["Personal", "Carrera", "Máster"];
   const categoryPaths = {
     Carrera: "carrera",
     Máster: "master",
@@ -174,6 +172,13 @@
 
   const pathname = window.location.pathname;
   if (pathname.startsWith("/proyectos/") || pathname.startsWith("/projects/")) {
-    document.querySelector("[data-nav-projects]")?.setAttribute("aria-current", "page");
+    document.querySelector("[data-nav-projects]")?.setAttribute("aria-current", pathname.startsWith("/proyectos/") ? "page" : "true");
   }
 })();
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  for (const video of document.querySelectorAll("video[autoplay]")) {
+    video.removeAttribute("autoplay");
+    video.pause();
+  }
+}
