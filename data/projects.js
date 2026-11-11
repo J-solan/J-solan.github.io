@@ -27,7 +27,7 @@ window.PROJECTS = [
   },
   {
     id: "deep-learning-practica-1",
-    title: "Deep Learning · Práctica 1",
+    title: "Deep Learning · PEC 1",
     summary: "Clasificación de imágenes satelitales con redes densas y convolucionales, autoencoders y transferencia de aprendizaje con EfficientNetB0.",
     category: "Máster",
     subject: "deep-learning",
@@ -40,7 +40,7 @@ window.PROJECTS = [
   },
   {
     id: "deep-learning-practica-2",
-    title: "Deep Learning · Práctica 2",
+    title: "Deep Learning · PEC 2",
     summary: "Redes recurrentes, LSTM y mecanismos de atención aplicados a predicción de series temporales y clasificación de texto.",
     category: "Máster",
     subject: "deep-learning",
@@ -53,7 +53,7 @@ window.PROJECTS = [
   },
   {
     id: "deep-learning-practica-3",
-    title: "Deep Learning · Práctica 3",
+    title: "Deep Learning · PEC 3",
     summary: "Transformers con PyTorch para generación de texto: comparación con LSTM, visualización de la atención y trabajo con modelos preentrenados.",
     category: "Máster",
     subject: "deep-learning",

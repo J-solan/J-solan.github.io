@@ -1,0 +1,33 @@
+/* Barra del portfolio dentro de los cuadernos exportados (Jupyter y R Markdown).
+   Va aparte para que los cambios de estilo no obliguen a reescribir los cuadernos. */
+@font-face { font-family: "Overpass Mono"; src: url("/assets/fonts/overpass-mono.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
+.nb-nav {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #10221a;
+  background: #fff;
+  color: #53655a;
+  font: 500 14px/1.4 "Overpass Mono", ui-monospace, monospace;
+}
+
+.nb-nav a { color: #0a5d43; text-decoration: none; }
+.nb-nav a:hover { text-decoration: underline; }
+.nb-nav .nb-home { color: #10221a; font-weight: 700; }
+.nb-nav .nb-home::before { content: "~/"; margin-right: 0.25em; color: #0a5d43; font-weight: 500; }
+.nb-nav [aria-current] { color: #10221a; font-weight: 700; }
+.nb-nav a:focus-visible { outline: 3px solid #0a5d43; outline-offset: 2px; }
+
+.nb-note { max-width: 70ch; margin: 0 0 2rem; padding: 0 1rem; color: #53655a; font: 14px/1.5 "Overpass Mono", ui-monospace, monospace; }
+.nb-note a { color: #0a5d43; }
+
+/* Explicación propia de cada apartado, en lugar del enunciado */
+.nb-objetivo { margin: 0.6rem 0 0.2rem; padding: 0.6rem 0.9rem; border-left: 3px solid #0a5d43; background: #f3f6f2; color: #10221a; }
+.nb-objetivo strong { margin-right: 0.35em; color: #0a5d43; font-family: "Overpass Mono", ui-monospace, monospace; font-size: 0.85em; letter-spacing: 0.03em; text-transform: uppercase; }

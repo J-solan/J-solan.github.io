@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tres prácticas sobre redes neuronales con Keras y PyTorch: imágenes, series temporales, texto y transformers.">
+    <meta name="theme-color" content="#f3f6f2">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://j-solan.github.io/projects/master/deep-learning/">
+    <meta property="og:title" content="Deep Learning | Jorge Solán">
+    <meta property="og:description" content="Tres prácticas sobre redes neuronales con Keras y PyTorch: imágenes, series temporales, texto y transformers.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/master/deep-learning-social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Deep Learning | Jorge Solán</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/data/projects.js" defer></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="site-nav shell" aria-label="Navegación principal">
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#master">master</a>
+          <span aria-current="page" style="--n: 14">deep-learning</span>
+        </div>
+        <div class="nav-links">
+          <a href="/proyectos/" data-nav-projects>Proyectos</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <article class="project-page shell">
+        <header class="project-hero">
+          <div>
+            <div class="project-meta"><span>Máster</span><span>Asignatura</span></div>
+            <h1>Deep Learning</h1>
+            <p class="project-deck">Tres prácticas sobre redes neuronales con Keras y PyTorch: imágenes, series temporales, texto y transformers.</p>
+          </div>
+          <aside class="project-facts" aria-label="Datos de la asignatura">
+            <p class="eyebrow">Ficha</p>
+            <dl>
+              <div><dt>Máster</dt><dd>Ciencia de Datos, UOC</dd></div>
+              <div><dt>Código</dt><dd>M2.875</dd></div>
+              <div><dt>Entregas</dt><dd>3 prácticas, cada una con su cuaderno</dd></div>
+              <div><dt>Tecnologías</dt><dd><ul class="tech-list"><li>Python</li><li>Keras</li><li>PyTorch</li><li>CNN</li><li>LSTM</li><li>Transformers</li></ul></dd></div>
+            </dl>
+          </aside>
+        </header>
+
+        <div class="practice-list">
+          <section class="practice" id="pec-1" aria-labelledby="pec-1-titulo">
+            <figure>
+              <img src="/assets/master/deep-learning-1.webp" width="566" height="560" loading="lazy" alt="Parejas de imágenes de satélite: a la izquierda la original y a la derecha su reconstrucción, algo más borrosa.">
+              <figcaption><b>Fig. 1</b>Imágenes originales y su reconstrucción con el autoencoder.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 1</span></p>
+              <h2 id="pec-1-titulo">Clasificación de imágenes satelitales</h2>
+              <p>Imágenes de satélite de 21 tipos de uso del suelo, con 500 por clase. Fui de menos a más: una red densa, una red convolucional pequeña, un autoencoder y transferencia de aprendizaje con EfficientNetB0. Al final repetí una red básica en PyTorch para compararla con Keras.</p>
+              <p class="practice-result"><strong>Resultado.</strong> La red densa se quedaba en torno al 25 % de acierto. EfficientNetB0 con ajuste fino llegó al 98,5 % en test.</p>
+              <a class="text-link" href="/projects/master/deep-learning/practica-1/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section class="practice" id="pec-2" aria-labelledby="pec-2-titulo">
+            <figure>
+              <img src="/assets/master/deep-learning-2.webp" width="674" height="561" loading="lazy" alt="Matriz de confusión con cuatro categorías de noticias: World, Sports, Business y Sci/Tech.">
+              <figcaption><b>Fig. 2</b>Matriz de confusión de la GRU con las noticias de AG News.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 2</span></p>
+              <h2 id="pec-2-titulo">Series temporales y texto con redes recurrentes</h2>
+              <p>Redes recurrentes y LSTM para predecir series temporales, primero de una variable y después de varias, la misma LSTM escrita en PyTorch y una predicción a varios pasos con atención. La última parte clasifica noticias del conjunto AG News en cuatro temas.</p>
+              <p class="practice-result"><strong>Resultado.</strong> 83 % de acierto clasificando las noticias de test.</p>
+              <a class="text-link" href="/projects/master/deep-learning/practica-2/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section class="practice" id="pec-3" aria-labelledby="pec-3-titulo">
+            <figure>
+              <img src="/assets/master/deep-learning-3.webp" width="1000" height="909" loading="lazy" alt="Cuatro mapas de calor con los pesos de autoatención entre palabras, en la primera y en la última época.">
+              <figcaption><b>Fig. 3</b>Autoatención del transformer en la primera y en la última época.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 3</span></p>
+              <h2 id="pec-3-titulo">Transformers con PyTorch</h2>
+              <p>Comparé una red recurrente con un transformer para predecir la siguiente palabra, miré cómo cambia la atención durante el entrenamiento y ajusté modelos preentrenados para clasificar texto, incluida una destilación de conocimiento hacia un modelo pequeño.</p>
+              <p class="practice-result"><strong>Resultado.</strong> DistilBERT llegó al 91,2 % de acierto. Un modelo mucho más pequeño se quedó en el 80,1 %, pero clasificó todo el test en 0,8 segundos, frente a los 46 de DistilBERT.</p>
+              <a class="text-link" href="/projects/master/deep-learning/practica-3/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        </div>
+
+        <nav class="project-switcher" aria-label="Continuar navegando por el máster">
+          <a href="/projects/master/aprendizaje-automatico/"><span>Siguiente en el máster</span><strong>Aprendizaje automático</strong><b aria-hidden="true">→</b></a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="shell footer-grid">
+        <div><p class="eyebrow">Contacto</p><h2>Si quieres contarme algo, escríbeme.</h2></div>
+        <ul class="contact-list" aria-label="Formas de contacto">
+          <li><a href="mailto:jorgesolanmorote@gmail.com">jorgesolanmorote@gmail.com</a></li>
+          <li><a href="https://github.com/J-solan">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jorge-solan/">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="shell footer-note"><span>Jorge Solán Morote</span><span>Portfolio personal · 2026</span></div>
+    </footer>
+  </body>
+</html>

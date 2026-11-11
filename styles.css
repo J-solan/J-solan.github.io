@@ -326,6 +326,15 @@ figcaption b { margin-right: 0.5em; color: var(--accent); font-weight: 700; }
 .project-switcher strong { grid-column: 1; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
 .project-switcher b { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--accent); font-size: 1.2rem; }
 
+/* Páginas de asignatura: una ficha por práctica, con su figura y el enlace al cuaderno */
+.practice { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding-block: clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+.practice figure { margin: 0; }
+.practice img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border: 1px solid var(--ink); background: var(--paper-light); }
+.practice h2 { margin: 0.4rem 0 0.9rem; font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.practice-result { padding: 0.75rem 1rem; border-left: 3px solid var(--accent); background: var(--paper-light); }
+.practice-result strong { margin-right: 0.35em; color: var(--accent); font-family: var(--mono); font-size: 0.8em; letter-spacing: 0.03em; text-transform: uppercase; }
+.practice-list + .project-switcher { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
 /* Demo de zepp-dashboard: vista previa que enlaza a la demo real, servida desde otro repositorio. */
 .demo-showcase { padding-top: clamp(3rem, 6vw, 4.5rem); }
 .demo-showcase .section-heading { padding-top: 0; border-top: 0; } /* ya hay una línea justo encima, la de la cabecera del proyecto */
@@ -367,7 +376,7 @@ figcaption b { margin-right: 0.5em; color: var(--accent); font-weight: 700; }
   .footer-note { flex-direction: column; gap: 0.3rem; margin-top: 2.5rem; }
   .project-navigation { position: static; }
   .page-index { padding-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
-  .project-media-grid { grid-template-columns: 1fr; }
+  .project-media-grid, .practice { grid-template-columns: 1fr; }
   .resource-panel-head { align-items: flex-start; }
   .resource-file-list a { grid-template-columns: 34px minmax(0, 1fr) 16px; }
   .demo-preview { display: flex; flex-direction: column; }

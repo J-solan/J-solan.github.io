@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cuatro actividades en R, de la limpieza de datos a los contrastes de hipótesis, la regresión y el ANOVA.">
+    <meta name="theme-color" content="#f3f6f2">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://j-solan.github.io/projects/master/analisis-estadistico/">
+    <meta property="og:title" content="Análisis estadístico | Jorge Solán">
+    <meta property="og:description" content="Cuatro actividades en R, de la limpieza de datos a los contrastes de hipótesis, la regresión y el ANOVA.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/master/analisis-estadistico-social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Análisis estadístico | Jorge Solán</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/data/projects.js" defer></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="site-nav shell" aria-label="Navegación principal">
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#master">master</a>
+          <span aria-current="page" style="--n: 21">analisis-estadistico</span>
+        </div>
+        <div class="nav-links">
+          <a href="/proyectos/" data-nav-projects>Proyectos</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <article class="project-page shell">
+        <header class="project-hero">
+          <div>
+            <div class="project-meta"><span>Máster</span><span>Asignatura</span></div>
+            <h1>Análisis estadístico</h1>
+            <p class="project-deck">Cuatro actividades en R, de la limpieza de datos a los contrastes de hipótesis, la regresión y el ANOVA.</p>
+          </div>
+          <aside class="project-facts" aria-label="Datos de la asignatura">
+            <p class="eyebrow">Ficha</p>
+            <dl>
+              <div><dt>Máster</dt><dd>Ciencia de Datos, UOC</dd></div>
+              <div><dt>Entregas</dt><dd>4 actividades, cada una con su cuaderno</dd></div>
+              <div><dt>Tecnologías</dt><dd><ul class="tech-list"><li>R</li><li>dplyr</li><li>ggplot2</li><li>pROC</li></ul></dd></div>
+            </dl>
+          </aside>
+        </header>
+
+        <div class="practice-list">
+          <section class="practice" id="pec-1" aria-labelledby="pec-1-titulo">
+            <figure>
+              <img src="/assets/master/analisis-estadistico-1.webp" width="1000" height="714" loading="lazy" alt="Líneas de frecuencia cardiaca media por ocupación para cada tipo de trastorno del sueño.">
+              <figcaption><b>Fig. 1</b>Frecuencia cardiaca media según la ocupación y el trastorno del sueño.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 1</span></p>
+              <h2 id="pec-1-titulo">Exploración y preprocesado</h2>
+              <p>Un conjunto de datos sobre salud y sueño. Normalicé los formatos de las variables categóricas, corregí inconsistencias en las cuantitativas, traté los valores atípicos, imputé los ausentes con kNN y revisé las correlaciones antes del análisis descriptivo.</p>
+              <a class="text-link" href="/projects/master/analisis-estadistico/pec-1/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section class="practice" id="pec-2" aria-labelledby="pec-2-titulo">
+            <figure>
+              <img src="/assets/master/analisis-estadistico-2.webp" width="1000" height="714" loading="lazy" alt="Barras apiladas con la proporción de personas con y sin trastorno del sueño para cada nivel de estrés.">
+              <figcaption><b>Fig. 2</b>Proporción de personas con trastorno del sueño según su nivel de estrés.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 2</span></p>
+              <h2 id="pec-2-titulo">Análisis descriptivo e inferencial</h2>
+              <p>Cuatro preguntas sobre el mismo conjunto: cuántas horas se duerme de media, si la calidad del sueño cambia con el género, si el estrés influye en los trastornos del sueño y si el IMC tiene que ver con ellos. Cada una con su intervalo de confianza o su contraste de hipótesis.</p>
+              <p class="practice-result"><strong>Resultado.</strong> Por ejemplo, el IMC y los trastornos del sueño están relacionados: el p-valor queda muy por debajo de 0,05.</p>
+              <a class="text-link" href="/projects/master/analisis-estadistico/pec-2/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section class="practice" id="pec-3" aria-labelledby="pec-3-titulo">
+            <figure>
+              <img src="/assets/master/analisis-estadistico-3.webp" width="1000" height="714" loading="lazy" alt="Nube de puntos del precio predicho frente al observado, con la diagonal en rojo.">
+              <figcaption><b>Fig. 3</b>Precio predicho frente a precio observado en el modelo lineal.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 3</span></p>
+              <h2 id="pec-3-titulo">Regresión con alquileres de Barcelona</h2>
+              <p>Regresión lineal para el precio por metro cuadrado, quitando paso a paso las variables que apenas explicaban nada, y regresión logística para clasificar los pisos, evaluada con su curva ROC.</p>
+              <p class="practice-result"><strong>Resultado.</strong> El modelo lineal final explica el 56 % de la variación del precio (R² = 0,56) y la regresión logística llega a un AUC de 0,78.</p>
+              <a class="text-link" href="/projects/master/analisis-estadistico/pec-3/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section class="practice" id="pec-4" aria-labelledby="pec-4-titulo">
+            <figure>
+              <img src="/assets/master/analisis-estadistico-4.webp" width="1000" height="714" loading="lazy" alt="Dos líneas con el valor medio por liga, una para jugadoras internacionales y otra para el resto.">
+              <figcaption><b>Fig. 4</b>Valor medio por liga, en escala logarítmica, según si la jugadora es internacional.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 4</span></p>
+              <h2 id="pec-4-titulo">Valor de mercado de jugadoras de fútbol</h2>
+              <p>Preprocesado, un contraste de hipótesis, regresión lineal múltiple revisando la multicolinealidad y ANOVA de uno y dos factores con la liga y si la jugadora es internacional.</p>
+              <p class="practice-result"><strong>Resultado.</strong> Las jugadoras de ataque valen de media más que el resto, y en todas las ligas las internacionales valen bastante más que las que no lo son.</p>
+              <a class="text-link" href="/projects/master/analisis-estadistico/pec-4/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        </div>
+
+        <nav class="project-switcher" aria-label="Continuar navegando por el máster">
+          <a href="/projects/master/tipologia-datos/practica-1/"><span>Siguiente en el máster</span><strong>Tipología de datos · Práctica 1</strong><b aria-hidden="true">→</b></a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="shell footer-grid">
+        <div><p class="eyebrow">Contacto</p><h2>Si quieres contarme algo, escríbeme.</h2></div>
+        <ul class="contact-list" aria-label="Formas de contacto">
+          <li><a href="mailto:jorgesolanmorote@gmail.com">jorgesolanmorote@gmail.com</a></li>
+          <li><a href="https://github.com/J-solan">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jorge-solan/">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="shell footer-note"><span>Jorge Solán Morote</span><span>Portfolio personal · 2026</span></div>
+    </footer>
+  </body>
+</html>

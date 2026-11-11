@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cuatro prácticas que recorren el aprendizaje automático: preparación de datos, métodos no supervisados, métodos supervisados y combinación de modelos.">
+    <meta name="theme-color" content="#f3f6f2">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://j-solan.github.io/projects/master/aprendizaje-automatico/">
+    <meta property="og:title" content="Aprendizaje automático | Jorge Solán">
+    <meta property="og:description" content="Cuatro prácticas que recorren el aprendizaje automático: preparación de datos, métodos no supervisados, métodos supervisados y combinación de modelos.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/master/aprendizaje-automatico-social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Aprendizaje automático | Jorge Solán</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/data/projects.js" defer></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="site-nav shell" aria-label="Navegación principal">
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#master">master</a>
+          <span aria-current="page" style="--n: 23">aprendizaje-automatico</span>
+        </div>
+        <div class="nav-links">
+          <a href="/proyectos/" data-nav-projects>Proyectos</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <article class="project-page shell">
+        <header class="project-hero">
+          <div>
+            <div class="project-meta"><span>Máster</span><span>Asignatura</span></div>
+            <h1>Aprendizaje automático</h1>
+            <p class="project-deck">Cuatro prácticas que recorren el aprendizaje automático: preparación de datos, métodos no supervisados, métodos supervisados y combinación de modelos.</p>
+          </div>
+          <aside class="project-facts" aria-label="Datos de la asignatura">
+            <p class="eyebrow">Ficha</p>
+            <dl>
+              <div><dt>Máster</dt><dd>Ciencia de Datos, UOC</dd></div>
+              <div><dt>Código</dt><dd>M2.891</dd></div>
+              <div><dt>Entregas</dt><dd>4 prácticas, cada una con su cuaderno</dd></div>
+              <div><dt>Tecnologías</dt><dd><ul class="tech-list"><li>Python</li><li>scikit-learn</li><li>imbalanced-learn</li><li>UMAP</li></ul></dd></div>
+            </dl>
+          </aside>
+        </header>
+
+        <div class="practice-list">
+          <section class="practice" id="pec-1" aria-labelledby="pec-1-titulo">
+            <figure>
+              <img src="/assets/master/aprendizaje-automatico-1.webp" width="766" height="590" loading="lazy" alt="Mapa de calor sobre longitud y latitud con la concentración de accidentes en Barcelona.">
+              <figcaption><b>Fig. 1</b>Densidad de accidentes en Barcelona según su posición.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 1</span></p>
+              <h2 id="pec-1-titulo">Accidentes de tráfico en Barcelona y clima</h2>
+              <p>Junté los accidentes que gestiona la Guardia Urbana con la climatología diaria de AEMET. Después vinieron el análisis exploratorio, el preprocesado, la reducción de dimensionalidad con PCA y t-SNE y el tratamiento del desbalanceo con SMOTE. También busqué y añadí un conjunto de datos nuevo.</p>
+              <p class="practice-result"><strong>Resultado.</strong> La gravedad estaba muy desequilibrada, con casi todo en «leve» y muy pocos casos mortales. Tras el remuestreo, las cuatro clases quedaron igualadas.</p>
+              <a class="text-link" href="/projects/master/aprendizaje-automatico/pec-1/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section class="practice" id="pec-2" aria-labelledby="pec-2-titulo">
+            <figure>
+              <img src="/assets/master/aprendizaje-automatico-2.webp" width="1000" height="664" loading="lazy" alt="Nube de puntos en dos dimensiones con varios grupos de recetas.">
+              <figcaption><b>Fig. 2</b>Recetas proyectadas en dos dimensiones con UMAP.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 2</span></p>
+              <h2 id="pec-2-titulo">Métodos no supervisados</h2>
+              <p>K-means, DBSCAN y clustering jerárquico, primero con conjuntos sintéticos para ver en qué casos funciona cada uno y después con un conjunto de recetas, agrupadas por sus ingredientes y proyectadas en dos dimensiones con UMAP.</p>
+              <a class="text-link" href="/projects/master/aprendizaje-automatico/pec-2/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section class="practice" id="pec-3" aria-labelledby="pec-3-titulo">
+            <figure>
+              <img src="/assets/master/aprendizaje-automatico-3.webp" width="1000" height="425" loading="lazy" alt="Gráfico de barras con los géneros de videojuego, separando los que fueron éxito de ventas de los que no.">
+              <figcaption><b>Fig. 3</b>Géneros de videojuego según si fueron éxito de ventas.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 3</span></p>
+              <h2 id="pec-3-titulo">Métodos supervisados</h2>
+              <p>KNN, SVM y árboles de decisión para distinguir programas maliciosos a partir de las cabeceras de sus ejecutables, con búsqueda de hiperparámetros y sus fronteras de decisión. Después, un caso práctico: predecir si un videojuego será un éxito de ventas.</p>
+              <a class="text-link" href="/projects/master/aprendizaje-automatico/pec-3/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+          <section class="practice" id="pec-4" aria-labelledby="pec-4-titulo">
+            <figure>
+              <img src="/assets/master/aprendizaje-automatico-4.webp" width="1000" height="664" loading="lazy" alt="Gráfico de barras horizontales con las veinte variables más importantes del modelo.">
+              <figcaption><b>Fig. 4</b>Las 20 variables que más pesan en el modelo de boosting.</figcaption>
+            </figure>
+            <div>
+              <p class="project-meta"><span>PEC 4</span></p>
+              <h2 id="pec-4-titulo">Combinación de modelos</h2>
+              <p>Mantenimiento predictivo de un parque eólico de 3000 turbinas, con tres estados muy desequilibrados: normal, aviso y fallo. Comparé los modelos base con bagging, boosting, stacking, cascading y un Balanced Random Forest, y al final ajusté el umbral de decisión para perder menos fallos.</p>
+              <p class="practice-result"><strong>Resultado.</strong> El boosting fue el mejor, con un 83 % de acierto frente al 77 % del mejor modelo base. Moviendo el umbral se detecta el 80 % de los fallos.</p>
+              <a class="text-link" href="/projects/master/aprendizaje-automatico/pec-4/">Abrir el cuaderno <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        </div>
+
+        <nav class="project-switcher" aria-label="Continuar navegando por el máster">
+          <a href="/projects/master/analisis-estadistico/"><span>Siguiente en el máster</span><strong>Análisis estadístico</strong><b aria-hidden="true">→</b></a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="shell footer-grid">
+        <div><p class="eyebrow">Contacto</p><h2>Si quieres contarme algo, escríbeme.</h2></div>
+        <ul class="contact-list" aria-label="Formas de contacto">
+          <li><a href="mailto:jorgesolanmorote@gmail.com">jorgesolanmorote@gmail.com</a></li>
+          <li><a href="https://github.com/J-solan">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jorge-solan/">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="shell footer-note"><span>Jorge Solán Morote</span><span>Portfolio personal · 2026</span></div>
+    </footer>
+  </body>
+</html>
