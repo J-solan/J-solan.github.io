@@ -335,6 +335,18 @@ figcaption b { margin-right: 0.5em; color: var(--accent); font-weight: 700; }
 .practice-result strong { margin-right: 0.35em; color: var(--accent); font-family: var(--mono); font-size: 0.8em; letter-spacing: 0.03em; text-transform: uppercase; }
 .practice-list + .project-switcher { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 
+/* Página del TFM */
+.project-hero .practice-result { max-width: 720px; margin: 1.5rem 0 0; }
+.tfm-figure { margin: 2rem 0; }
+.tfm-figure img { margin-inline: auto; }
+.tfm-log { padding: 0; list-style: none; }
+.tfm-log li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; margin: 0; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+.tfm-log time { color: var(--accent); font-family: var(--mono); font-size: 0.86rem; }
+.tfm-glosario dt { font-weight: 700; }
+.tfm-glosario dd { margin: 0.15rem 0 1rem; color: var(--muted); }
+.resource-panel + .project-switcher, .project-body-grid + .project-switcher { margin-top: 0; }
+#referencias { margin-top: clamp(3rem, 6vw, 4.5rem); scroll-margin-top: 2rem; }
+
 /* Demo de zepp-dashboard: vista previa que enlaza a la demo real, servida desde otro repositorio. */
 .demo-showcase { padding-top: clamp(3rem, 6vw, 4.5rem); }
 .demo-showcase .section-heading { padding-top: 0; border-top: 0; } /* ya hay una línea justo encima, la de la cabecera del proyecto */
@@ -377,6 +389,7 @@ figcaption b { margin-right: 0.5em; color: var(--accent); font-weight: 700; }
   .project-navigation { position: static; }
   .page-index { padding-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
   .project-media-grid, .practice { grid-template-columns: 1fr; }
+  .tfm-log li { grid-template-columns: 1fr; gap: 0.1rem; }
   .resource-panel-head { align-items: flex-start; }
   .resource-file-list a { grid-template-columns: 34px minmax(0, 1fr) 16px; }
   .demo-preview { display: flex; flex-direction: column; }

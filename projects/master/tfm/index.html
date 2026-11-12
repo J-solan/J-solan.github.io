@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mi TFM del máster de Data Science de la UOC: predecir el band gap de materiales inorgánicos con redes neuronales de grafos. Página en construcción.">
+    <meta name="theme-color" content="#f3f6f2">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://j-solan.github.io/projects/master/tfm/">
+    <meta property="og:title" content="TFM · Band gap con redes neuronales de grafos | Jorge Solán">
+    <meta property="og:description" content="Mi TFM del máster de Data Science de la UOC: predecir el band gap de materiales inorgánicos con redes neuronales de grafos. Página en construcción.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/tfm/tfm-social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>TFM · Band gap con redes neuronales de grafos | Jorge Solán</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/data/projects.js" defer></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="site-nav shell" aria-label="Navegación principal">
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#master">master</a>
+          <span aria-current="page" style="--n: 4">tfm</span>
+        </div>
+        <div class="nav-links">
+          <a href="/proyectos/" data-nav-projects>Proyectos</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <article class="project-page shell">
+        <header class="project-hero">
+          <div>
+            <div class="project-meta"><span>Máster</span><span>TFM</span><span>En construcción</span></div>
+            <h1>TFM · Band gap con redes neuronales de grafos</h1>
+            <p class="project-deck">Enseño a una red neuronal a leer un cristal como una red de átomos conectados para estimar su band gap, la propiedad que decide si un material puede convertir luz solar en electricidad, y mido con cuidado cuánto se puede fiar uno de esa estimación.</p>
+            <p class="practice-result"><strong>En construcción.</strong> Esta es una primera versión, con el planteamiento y los primeros resultados. La iré ampliando hasta la entrega.</p>
+          </div>
+          <aside class="project-facts" aria-label="Datos del proyecto">
+            <p class="eyebrow">Ficha</p>
+            <dl>
+              <div><dt>Título</dt><dd>Predicción del band gap de materiales inorgánicos con redes neuronales de grafos</dd></div>
+              <div><dt>Máster</dt><dd>Ciencia de Datos, UOC</dd></div>
+              <div><dt>Estado</dt><dd>En construcción. Entrega a principios de 2027</dd></div>
+              <div><dt>Tecnologías</dt><dd><ul class="tech-list"><li>Python</li><li>PyTorch</li><li>PyTorch Geometric</li><li>pymatgen</li><li>scikit-learn</li><li>XGBoost</li></ul></dd></div>
+            </dl>
+          </aside>
+        </header>
+
+        <div class="project-body-grid">
+          <aside class="project-navigation">
+            <nav class="page-index" aria-label="En esta página">
+              <p class="eyebrow">En esta página</p>
+              <ol>
+                <li><a href="#problema">El problema</a></li>
+                <li><a href="#datos">Los datos</a></li>
+                <li><a href="#grafo">Del cristal al grafo</a></li>
+                <li><a href="#modelos">Cómo comparo los modelos</a></li>
+                <li><a href="#resultados">Primeros resultados</a></li>
+                <li><a href="#queda">Lo que queda</a></li>
+                <li><a href="#glosario">Glosario</a></li>
+                <li><a href="#referencias">Referencias</a></li>
+              </ol>
+            </nav>
+          </aside>
+
+          <div class="project-document">
+            <div class="project-prose prose">
+              <section id="problema">
+                <h2>El problema</h2>
+                <p>El band gap es la energía que necesita un electrón para empezar a conducir. Decide si un material es metal, semiconductor o aislante, y si puede absorber luz solar. Para una célula solar de una sola unión, la eficiencia máxima teórica se alcanza con un band gap de entre 1,0 y 1,6 eV, así que buscar materiales fotovoltaicos nuevos pasa por saber predecir esa cifra sin tener que fabricar cada candidato.</p>
+                <p>No es fácil. Calcularlo con precisión mediante simulación cuántica (DFT) es muy caro, y las grandes bases de datos usan una aproximación rápida, PBE, que lo subestima. Las medidas de laboratorio con estructura conocida son pocas. Y es muy fácil inflar los resultados sin querer, por ejemplo dejando que versiones casi iguales de un mismo compuesto caigan a la vez en entrenamiento y en test, o comparando modelos entrenados de formas distintas. Buena parte del trabajo consiste en evitar esas trampas.</p>
+              </section>
+
+              <section id="datos">
+                <h2>Los datos</h2>
+                <ul>
+                  <li><strong>Materials Project:</strong> 82.091 materiales con su band gap calculado con PBE. Tras limpiarlos y apartar los que uso para comparar con el experimento, quedan 78.924. Casi la mitad (48,9 %) son metales, con band gap cero.</li>
+                  <li><strong>Reparto agrupado por fórmula química:</strong> 63.065 materiales para entrenar, 7.735 para validar y 8.124 para el test. Así, las distintas versiones de un compuesto nunca están a la vez en entrenamiento y en test.</li>
+                  <li><strong>JARVIS-DFT:</strong> 21.535 band gaps calculados con TBmBJ, un método más preciso y más caro que PBE, que uso para afinar los modelos.</li>
+                  <li><strong>Experimental:</strong> 2.233 materiales con su band gap medido. Me fijo sobre todo en los 866 que no son metales, porque la etiqueta de metal de los demás no viene de una medida.</li>
+                </ul>
+              </section>
+
+              <section id="grafo">
+                <h2>Del cristal al grafo</h2>
+                <p>Un cristal es una estructura que se repite en el espacio. Para que una red neuronal lo entienda, lo convierto en un grafo: cada átomo es un nodo y se conecta con sus 12 vecinos más cercanos dentro de un radio de 8 Å, contando las copias periódicas. Cada conexión lleva la distancia entre los dos átomos.</p>
+                <figure class="tfm-figure">
+                  <a href="/assets/tfm/cristal-a-grafo.webp"><img src="/assets/tfm/cristal-a-grafo.webp" width="1406" height="470" loading="lazy" alt="Tres paneles: una red periódica de átomos con un radio de corte, el grafo de un átomo conectado a sus vecinos y el grafo de enlaces unidos por el ángulo que forman."></a>
+                  <figcaption><b>Fig. 1</b>De la estructura periódica (en el dibujo se ven 6 vecinos; en 3D son 12) al grafo de átomos y, solo en ALIGNN, al grafo de enlaces unidos por su ángulo.</figcaption>
+                </figure>
+                <p>Sobre esa base, cada arquitectura añade algo distinto: ALIGNN incluye también los ángulos entre enlaces con un segundo grafo, y MEGNet suma un estado global para todo el cristal.</p>
+              </section>
+
+              <section id="modelos">
+                <h2>Cómo comparo los modelos</h2>
+                <p>Para que las diferencias se deban al modelo y no a cómo se entrenó, todos usan el mismo reparto de datos, los mismos ajustes de entrenamiento y cinco semillas distintas. Doy siempre la media y la desviación entre semillas, y el test se usa una sola vez, al final.</p>
+                <ul>
+                  <li>Una línea base que solo mira la composición química: Random Forest y XGBoost con descriptores Magpie.</li>
+                  <li>Tres redes de grafos publicadas: CGCNN, ALIGNN y MEGNet.</li>
+                  <li>Un modelo en dos etapas, que primero decide si el material es metal y después estima su band gap.</li>
+                </ul>
+                <p>Además pruebo la multi-fidelidad: entreno con muchos datos baratos (PBE), afino con pocos datos más precisos (TBmBJ) y mido el resultado frente al experimento. La incertidumbre la estimo de varias formas, entre ellas con intervalos de predicción conformal.</p>
+              </section>
+
+              <section id="resultados">
+                <h2>Primeros resultados</h2>
+                <h3>La arquitectura no es lo que más pesa</h3>
+                <p>Las cuatro arquitecturas que usan la estructura quedan a menos de 0,007 eV entre sí en el test: MEGNet 0,294, dos etapas 0,298, ALIGNN y CGCNN 0,301 eV de error medio. Mirar solo la composición sí cuesta: 0,374 eV.</p>
+                <figure class="tfm-figure">
+                  <a href="/assets/tfm/arquitecturas.webp"><img src="/assets/tfm/arquitecturas.webp" width="1036" height="467" loading="lazy" alt="Gráfico de puntos con barras de error: MEGNet, dos etapas, ALIGNN y CGCNN entre 0,294 y 0,301 eV, y XGBoost con Magpie en 0,374 eV."></a>
+                  <figcaption><b>Fig. 2</b>Error medio absoluto (MAE) en el test PBE, con la media y la desviación de 5 semillas. Datos: Materials Project (CC BY 4.0).</figcaption>
+                </figure>
+                <figure class="tfm-figure">
+                  <a href="/assets/tfm/predicho-real.webp"><img src="/assets/tfm/predicho-real.webp" width="611" height="562" loading="lazy" alt="Nube de puntos del band gap predicho frente al real, muy pegada a la diagonal, con los metales en rojo sobre el eje vertical."></a>
+                  <figcaption><b>Fig. 3</b>Band gap predicho frente al real en el test PBE, con el conjunto de 5 semillas de MEGNet (MAE 0,266 eV, R² 0,875). En rojo, los metales. Datos: Materials Project (CC BY 4.0).</figcaption>
+                </figure>
+
+                <h3>Frente al experimento, a la altura del cálculo</h3>
+                <p>Un conjunto de cinco redes iguala al cálculo PBE de Materials Project frente a las medidas de laboratorio (0,405 frente a 0,422 eV de error) y, en los 866 materiales que no son metales, lo mejora: 0,870 frente a 1,003 eV. Con una sola red, en los no metales la diferencia ya no se distingue.</p>
+                <figure class="tfm-figure">
+                  <a href="/assets/tfm/experimento-no-metales.webp"><img src="/assets/tfm/experimento-no-metales.webp" width="1231" height="466" loading="lazy" alt="Gráfico de puntos con el error de cada variante en los no metales del test experimental, todas por debajo de la línea del PBE de Materials Project en 1,003 eV."></a>
+                  <figcaption><b>Fig. 4</b>MAE en los no metales del test experimental. La línea discontinua marca el error del PBE de Materials Project. Datos: Materials Project (CC BY 4.0), JARVIS-DFT (NIST) y el conjunto experimental de Zhuo et al. (2018) y Kingsbury et al. (2022).</figcaption>
+                </figure>
+                <p>También comprobé que una simple recta de corrección sobre el PBE iguala a la red afinada con datos experimentales, así que esa mejora no demuestra que la red aprenda más física.</p>
+
+                <h3>Un resultado negativo bien medido</h3>
+                <p>Afinar con datos más precisos mejora entre un 7 y un 10 %, muy por debajo del 22 al 45 % publicado. Las condiciones de esos trabajos no son comparables con las mías, y lo dejo documentado tal cual.</p>
+
+                <h3>Cómo se reparten los datos importa más que la receta</h3>
+                <p>Con un reparto aleatorio, el mismo MEGNet baja a 0,249 eV de error, frente a 0,294 con el reparto agrupado. Repartir al azar deja versiones casi iguales de un compuesto a los dos lados y da una cifra demasiado optimista.</p>
+              </section>
+
+              <section id="queda">
+                <h2>Lo que queda</h2>
+                <p>Me queda cerrar un último experimento, que compara mis modelos con modelos universales preentrenados, y preparar la entrega a principios de 2027. Cuando termine, publicaré aquí los resultados completos.</p>
+                <h3>Registro de avances</h3>
+                <ol class="tfm-log">
+                  <li><time datetime="2026-10-04">2026-10-04</time><span>Propuesta del TFM y planificación.</span></li>
+                  <li><time datetime="2026-10-05">2026-10-05</time><span>Inicio oficial.</span></li>
+                  <li><time datetime="2026-10-17">2026-10-17</time><span>Resultado clave de la multi-fidelidad: frente al experimento, el conjunto de redes iguala al cálculo con el que se entrenó y lo mejora en los no metales.</span></li>
+                  <li><time datetime="2026-10-18">2026-10-18</time><span>Primer modelo de energía de formación.</span></li>
+                  <li><time datetime="2026-10-25">2026-10-25</time><span>Evaluación frente al experimento. Descubro que los «metales» del conjunto experimental no vienen de una medida.</span></li>
+                  <li><time datetime="2026-11-01">2026-11-01</time><span>Contraste con la literatura y con materiales nuevos que el modelo no había visto.</span></li>
+                  <li><time datetime="2026-11-10">2026-11-10</time><span>Cierro el alcance del trabajo.</span></li>
+                </ol>
+              </section>
+
+              <section id="glosario">
+                <h2>Glosario</h2>
+                <dl class="tfm-glosario">
+                  <dt>Band gap</dt><dd>Energía que necesita un electrón para pasar a conducir. Decide si un material es metal, semiconductor o aislante, y si puede absorber luz solar.</dd>
+                  <dt>DFT, PBE y TBmBJ</dt><dd>DFT es un método de cálculo cuántico que da las propiedades de un material a partir de su estructura. PBE es una versión rápida que subestima el band gap; TBmBJ es más precisa y más cara.</dd>
+                  <dt>Red neuronal de grafos</dt><dd>Red que trabaja con datos hechos de nodos y conexiones. Aquí cada átomo es un nodo y cada vecino cercano, una conexión.</dd>
+                  <dt>Multi-fidelidad</dt><dd>Entrenar primero con muchos datos baratos y poco precisos y afinar después con pocos datos más precisos, para acercarse al valor medido.</dd>
+                  <dt>MAE</dt><dd>Error medio absoluto: cuánto se equivoca el modelo de media, aquí en eV.</dd>
+                </dl>
+              </section>
+            </div>
+
+            <section class="resource-panel" id="referencias" aria-labelledby="referencias-titulo">
+              <div class="resource-panel-head">
+                <div><p class="eyebrow">Referencias</p><h2 id="referencias-titulo">Trabajos en los que me baso</h2></div>
+                <span>5 entradas</span>
+              </div>
+              <div class="resource-file-list">
+                <a href="https://doi.org/10.1103/physrevlett.120.145301">
+                  <span class="resource-type" aria-hidden="true">doi</span>
+                  <span><strong>Xie y Grossman (2018)</strong><small>CGCNN, Phys. Rev. Lett. 120, 145301</small></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://doi.org/10.1021/acs.chemmater.9b01294">
+                  <span class="resource-type" aria-hidden="true">doi</span>
+                  <span><strong>Chen et al. (2019)</strong><small>MEGNet, Chem. Mater. 31, 3564</small></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://doi.org/10.1038/s41524-021-00650-1">
+                  <span class="resource-type" aria-hidden="true">doi</span>
+                  <span><strong>Choudhary y DeCost (2021)</strong><small>ALIGNN, npj Comput. Mater. 7, 185</small></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://doi.org/10.1038/s43588-020-00002-x">
+                  <span class="resource-type" aria-hidden="true">doi</span>
+                  <span><strong>Chen, Zuo, Ye, Li y Ong (2021)</strong><small>Multi-fidelidad, Nat. Comput. Sci. 1, 46</small></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://doi.org/10.1063/1.4812323">
+                  <span class="resource-type" aria-hidden="true">doi</span>
+                  <span><strong>Jain et al. (2013)</strong><small>Materials Project, APL Mater. 1, 011002</small></span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <nav class="project-switcher" aria-label="Continuar navegando por el máster">
+          <a href="/projects/master/deep-learning/"><span>Siguiente en el máster</span><strong>Deep Learning</strong><b aria-hidden="true">→</b></a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="shell footer-grid">
+        <div><p class="eyebrow">Contacto</p><h2>Si quieres contarme algo, escríbeme.</h2></div>
+        <ul class="contact-list" aria-label="Formas de contacto">
+          <li><a href="mailto:jorgesolanmorote@gmail.com">jorgesolanmorote@gmail.com</a></li>
+          <li><a href="https://github.com/J-solan">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jorge-solan/">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="shell footer-note"><span>Jorge Solán Morote</span><span>Portfolio personal · 2026</span></div>
+    </footer>
+  </body>
+</html>
