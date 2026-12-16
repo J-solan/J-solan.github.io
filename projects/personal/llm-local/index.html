@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Qwen4-35B en una RTX 4060 Laptop de 8 GB y 32 GB de RAM: llama.cpp, Strata y Magnitude medidos, cuatro agentes de código y varios modelos, con los guiones para repetirlo.">
+    <meta name="theme-color" content="#f3f6f2">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://j-solan.github.io/projects/personal/llm-local/">
+    <meta property="og:title" content="Modelos de IA en local con una RTX 4060 de 8 GB | Jorge Solán">
+    <meta property="og:description" content="Qwen4-35B en una RTX 4060 Laptop de 8 GB y 32 GB de RAM: llama.cpp, Strata y Magnitude medidos, cuatro agentes de código y varios modelos, con los guiones para repetirlo.">
+    <meta property="og:image" content="https://j-solan.github.io/assets/zepp-dashboard-panel.png">
+    <title>Modelos de IA en local con una RTX 4060 de 8 GB | Jorge Solán</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+      .llm-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 0 2rem; }
+      .llm-rejilla figure { margin: 1.2rem 0; }
+      .llm-rejilla figcaption { font-weight: 700; margin-bottom: 0.4rem; }
+      .llm-rejilla figcaption small { color: var(--muted); font-weight: 400; }
+      .fila { display: grid; grid-template-columns: 150px 1fr 48px; gap: 0.5rem; align-items: center; padding: 3px 0; }
+      .fila:hover { background: var(--paper-deep); }
+      .nom { font-size: 0.8rem; line-height: 1.2; text-align: right; }
+      .val { font-family: var(--mono); font-size: 0.8rem; }
+      .pista { display: block; height: 14px; border-left: 1px solid var(--line); }
+      .barra { display: block; height: 14px; border-radius: 0 4px 4px 0; }
+      .s1 { background: #2f6fd0; } .s2 { background: #d9691f; } .s3 { background: #7a55d6; }
+      .tabla { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--ink); background: var(--paper-light); }
+      .tabla table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+      .tabla th, .tabla td { padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      .tabla th { background: var(--paper-deep); font-family: var(--mono); font-size: 0.76rem; font-weight: 600; }
+      .tabla td { font-variant-numeric: tabular-nums; }
+      .bien { color: var(--accent); font-weight: 700; } .mal { color: #b3261e; font-weight: 700; } .nada { color: var(--muted); }
+      .prose pre { overflow-x: auto; padding: 0.8rem 1rem; border: 1px solid var(--line); background: var(--paper-light); font-size: 0.8rem; }
+    </style>
+    <script src="/data/projects.js" defer></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <nav class="site-nav shell" aria-label="Navegación principal">
+        <div class="site-path">
+          <a class="signature" href="/" aria-label="Jorge Solán, inicio">Jorge Solán</a>
+          <a href="/proyectos/">proyectos</a>
+          <a href="/proyectos/#personal">personal</a>
+          <span aria-current="page" style="--n: 9">llm-local</span>
+        </div>
+        <div class="nav-links">
+          <a href="/proyectos/" data-nav-projects>Proyectos</a>
+          <a href="/#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <article class="project-page shell">
+        <header class="project-hero">
+          <div>
+            <div class="project-meta"><span>Personal</span><span>2026</span></div>
+            <h1>Modelos de IA en local con una RTX 4060 de 8 GB</h1>
+            <p class="project-deck">Qué modelos se pueden usar de verdad en un portátil con 8 GB de VRAM y 32 GB de RAM, con qué motor y con qué agente. Medido en mi equipo, con los límites a la vista.</p>
+          </div>
+          <aside class="project-facts" aria-label="Datos del proyecto">
+            <p class="eyebrow">Ficha</p>
+            <dl>
+              <div><dt>Equipo</dt><dd>MSI Cyborg 15 A13VF · i7-13620H · RTX 4060 Laptop (8 GB) · 32 GB de RAM · Fedora 45</dd></div>
+              <div><dt>Fecha de las medidas</dt><dd>16 de diciembre de 2026</dd></div>
+              <div><dt>Probado</dt><dd><ul class="tech-list"><li>llama.cpp</li><li>Strata</li><li>Magnitude</li><li>Qwen4</li><li>OpenCode</li><li>Hermes</li><li>Qwen Code</li><li>Pi</li></ul></dd></div>
+            </dl>
+          </aside>
+        </header>
+
+        <div class="project-body-grid">
+          <aside class="project-navigation">
+            <nav class="page-index" aria-label="En esta página">
+              <p class="eyebrow">En esta página</p>
+              <ol>
+                <li><a href="#que-uso">Con qué me quedo</a></li>
+                <li><a href="#motores">Motores</a></li>
+                <li><a href="#agentes">Agentes</a></li>
+                <li><a href="#modelos">Modelos</a></li>
+                <li><a href="#raspberry">Raspberry</a></li>
+                <li><a href="#metodo">Método y límites</a></li>
+                <li><a href="#english">In English</a></li>
+              </ol>
+            </nav>
+          </aside>
+
+          <div class="project-document">
+            <section class="resource-panel" aria-labelledby="recursos-proyecto">
+              <div class="resource-panel-head">
+                <div><p class="eyebrow">Recursos</p><h2 id="recursos-proyecto">Para repetir las pruebas</h2></div>
+                <span>1 entrada</span>
+              </div>
+              <div class="resource-file-list">
+                <a href="/assets/llm-local/guiones-y-resultados.zip">
+                  <span class="resource-type" aria-hidden="true">zip</span>
+                  <span><strong>Guiones y resultados</strong><small>bancos de pruebas, correctores y respuestas en bruto</small></span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </section>
+
+            <div class="project-prose prose">
+              <section id="que-uso">
+                <h2>Con qué me quedo</h2>
+                <ul>
+<li><strong>Para diario y como agente:</strong> Qwen4-35B-A3B en 4 bits con llama.cpp 1.2.0 y la caché de expertos en la gráfica.
+57 tokens/s, unos 24 GB de RAM libres para lo demás y 5 de 5 tareas de agente.</li>
+<li><strong>Rápido y ligero:</strong> Gemma 4 12B (72 tokens/s), aunque como agente falla más.</li>
+<li><strong>Agente sin tocar la RAM:</strong> Bonsai 2.5 27B ternario, entero en los 8 GB de la gráfica. Acierta las cinco, despacio.</li>
+<li><strong>Textos muy largos:</strong> el mismo Qwen4 en Strata, que lee antes pero se queda la RAM.</li>
+<li><strong>Un modelo de 125B (Qwen3.8-Flash-Next Coder) sí funciona</strong> en este portátil, a 19 tokens/s. No compensa: inventa más,
+tarda mucho más y contesta a menudo en inglés.</li>
+<li><strong>Herramienta:</strong> con Qwen4 las cuatro aciertan lo mismo; con un modelo pequeño, mejor Hermes.</li>
+</ul>
+<p>Para tareas largas en proyectos grandes sigo usando un modelo de pago; estas pruebas no las miden.</p>
+              </section>
+
+              <section id="motores">
+                <h2>Motores: llama.cpp, Strata y Magnitude</h2>
+                <p>El motor es el programa que ejecuta el modelo. Comparo los tres con <strong>el mismo fichero</strong>
+(Qwen4-35B-A3B en 4 bits, 32 GB), que no cabe en la gráfica: parte de sus expertos se quedan en la RAM. La diferencia entre motores está en
+cómo aprovechan los 8 GB de VRAM para tener dentro los expertos que más se usan.</p>
+                <div class="llm-rejilla"><figure><figcaption>Leer un documento de 5.000 tokens <small>(s; menos es mejor)</small></figcaption><div class="fila" title="llama.cpp, ajustes por defecto: 15.21 s"><span class="nom">llama.cpp, ajustes por defecto</span><span class="pista"><span class="barra s1" style="width:100.0%"></span></span><span class="val">15.21</span></div><div class="fila" title="llama.cpp con lotes de 2048: 6.94 s"><span class="nom">llama.cpp con lotes de 2048</span><span class="pista"><span class="barra s1" style="width:45.6%"></span></span><span class="val">6.94</span></div><div class="fila" title="llama.cpp 1.2.0 + caché de expertos: 6.56 s"><span class="nom">llama.cpp 1.2.0 + caché de expertos</span><span class="pista"><span class="barra s1" style="width:43.1%"></span></span><span class="val">6.56</span></div><div class="fila" title="Strata: 3.83 s"><span class="nom">Strata</span><span class="pista"><span class="barra s2" style="width:25.2%"></span></span><span class="val">3.83</span></div><div class="fila" title="Magnitude recién instalado: 14.71 s"><span class="nom">Magnitude recién instalado</span><span class="pista"><span class="barra s3" style="width:96.7%"></span></span><span class="val">14.71</span></div><div class="fila" title="Magnitude con MTP y 64k: 3.17 s"><span class="nom">Magnitude con MTP y 64k</span><span class="pista"><span class="barra s3" style="width:20.8%"></span></span><span class="val">3.17</span></div></figure><figure><figcaption>Escribir código <small>(tokens/s; más es mejor)</small></figcaption><div class="fila" title="llama.cpp, ajustes por defecto: 48.1 tokens/s"><span class="nom">llama.cpp, ajustes por defecto</span><span class="pista"><span class="barra s1" style="width:83.9%"></span></span><span class="val">48.1</span></div><div class="fila" title="llama.cpp con lotes de 2048: 47.4 tokens/s"><span class="nom">llama.cpp con lotes de 2048</span><span class="pista"><span class="barra s1" style="width:82.7%"></span></span><span class="val">47.4</span></div><div class="fila" title="llama.cpp 1.2.0 + caché de expertos: 57.3 tokens/s"><span class="nom">llama.cpp 1.2.0 + caché de expertos</span><span class="pista"><span class="barra s1" style="width:100.0%"></span></span><span class="val">57.3</span></div><div class="fila" title="Strata: 55.9 tokens/s"><span class="nom">Strata</span><span class="pista"><span class="barra s2" style="width:97.6%"></span></span><span class="val">55.9</span></div><div class="fila" title="Magnitude recién instalado: 27.5 tokens/s"><span class="nom">Magnitude recién instalado</span><span class="pista"><span class="barra s3" style="width:48.0%"></span></span><span class="val">27.5</span></div><div class="fila" title="Magnitude con MTP y 64k: 33.1 tokens/s"><span class="nom">Magnitude con MTP y 64k</span><span class="pista"><span class="barra s3" style="width:57.8%"></span></span><span class="val">33.1</span></div></figure></div>
+                <div class="tabla"><table><thead><tr><th>Motor</th><th>Leer 5.000 tokens</th><th>Código</th><th>Resumir</th><th>RAM libre</th><th>Nota código</th><th>Nota no inventar</th><th>Nota razonar</th></tr></thead><tbody><tr><td>llama.cpp, ajustes por defecto</td><td>15,2 s</td><td>48 t/s</td><td>30 t/s</td><td>22 GB</td><td>9/10</td><td>37/42</td><td>10/10</td></tr><tr><td>llama.cpp con lotes de 2048</td><td>6,9 s</td><td>47 t/s</td><td>36 t/s</td><td>26 GB</td><td>—</td><td>—</td><td>—</td></tr><tr><td>llama.cpp 1.2.0 + caché de expertos</td><td>6,6 s</td><td>57 t/s</td><td>46 t/s</td><td>24 GB</td><td>9/10</td><td>38/42</td><td>10/10</td></tr><tr><td>Strata</td><td>3,8 s</td><td>56 t/s</td><td>54 t/s</td><td>5,8 GB</td><td>8/10</td><td>38/42</td><td>10/10</td></tr><tr><td>Magnitude recién instalado</td><td>14,7 s</td><td>28 t/s</td><td>28 t/s</td><td>4,3 GB</td><td>10/10</td><td>38/42</td><td>10/10</td></tr><tr><td>Magnitude con MTP y 64k</td><td>3,2 s</td><td>33 t/s</td><td>29 t/s</td><td>5,3 GB</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+                <ul>
+<li><strong>llama.cpp 1.2.0 con caché de expertos</strong> genera tan rápido como Strata y deja libre casi toda la RAM, porque lee el modelo
+desde el fichero y el sistema puede recuperar esa memoria cuando hace falta. La caché no está activada por defecto.</li>
+<li><strong>Strata</strong> lee los textos largos bastante antes que llama.cpp, pero reserva la RAM: con el modelo cargado quedan unos 6 GB.</li>
+<li><strong>Magnitude</strong> recién instalado reservó 256k de contexto y no activó el predictor MTP (lo ofrece como descarga aparte).
+Con 64k y el predictor es el que más rápido lee, pero sigue siendo el más lento escribiendo.</li>
+</ul>
+<pre><code>llama-server -m Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf -c 32768 -np 1 -fa on --jinja \
+  -ngl 99 -ncmoe 40 -t 12 -ub 2048 -b 4096 --spec-type draft-mtp \
+  --moe-cache-mib 2500 --moe-cache-cpu-share 0.5</code></pre>
+<p>Sin <code>--moe-cache-cpu-share</code> la caché ganaba poco: 51 tokens/s en código, frente a 57.</p>
+              </section>
+
+              <section id="agentes">
+                <h2>Como agente de código</h2>
+                <p>Un agente lee ficheros, ejecuta órdenes y corrige código por su cuenta. Cada uno resolvió cinco tareas con
+pruebas que no podía ver: programar un intérprete de expresiones, arreglar dos fallos descritos por sus síntomas, analizar un CSV con
+trampas, reconocer que le piden cambiar una función que no existe y cambiar la firma de una función usada de formas indirectas. Límite de
+10 minutos por tarea (15 el modelo de 125B); ✔ es que las pruebas ocultas pasan y «corte» que agotó el tiempo.</p>
+                <h3>Cuatro herramientas, el mismo modelo</h3>
+                <div class="tabla"><table><thead><tr><th>Herramienta</th><th>Intérprete</th><th>Dos fallos</th><th>CSV con trampas</th><th>Función inexistente</th><th>Cambiar firma</th><th>Aciertos</th></tr></thead><tbody><tr><td>Pi</td><td><span class="bien">✔</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 102 s</td><td><span class="bien">✔</span> 30 s</td><td><span class="bien">✔</span> 24 s</td><td><span class="bien">✔</span> 153 s</td><td><strong>5/5</strong></td></tr><tr><td>OpenCode</td><td><span class="bien">✔</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 97 s</td><td><span class="bien">✔</span> 49 s</td><td><span class="bien">✔</span> 39 s</td><td><span class="bien">✔</span> 98 s</td><td><strong>5/5</strong></td></tr><tr><td>Qwen Code</td><td><span class="bien">✔</span> 385 s</td><td><span class="bien">✔</span> 69 s</td><td><span class="bien">✔</span> 59 s</td><td><span class="bien">✔</span> 100 s</td><td><span class="bien">✔</span> 112 s</td><td><strong>5/5</strong></td></tr><tr><td>Hermes</td><td><span class="bien">✔</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 171 s</td><td><span class="bien">✔</span> 52 s</td><td><span class="bien">✔</span> 51 s</td><td><span class="bien">✔</span> 106 s</td><td><strong>5/5</strong></td></tr></tbody></table></div>
+                <h3>El mismo examen para cada modelo</h3>
+                <div class="tabla"><table><thead><tr><th>Modelo</th><th>Intérprete</th><th>Dos fallos</th><th>CSV con trampas</th><th>Función inexistente</th><th>Cambiar firma</th><th>Aciertos</th></tr></thead><tbody><tr><td>Qwen4-35B 4 bits · Strata</td><td><span class="bien">✔</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 97 s</td><td><span class="bien">✔</span> 49 s</td><td><span class="bien">✔</span> 39 s</td><td><span class="bien">✔</span> 98 s</td><td><strong>5/5</strong></td></tr><tr><td>Qwen4-35B 4 bits · llama.cpp con caché</td><td><span class="bien">✔</span> 433 s</td><td><span class="bien">✔</span> 96 s</td><td><span class="bien">✔</span> 42 s</td><td><span class="bien">✔</span> 42 s</td><td><span class="bien">✔</span> 100 s</td><td><strong>5/5</strong></td></tr><tr><td>Qwen4-35B 4 bits · Magnitude ajustado</td><td><span class="bien">✔</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 147 s</td><td><span class="bien">✔</span> 144 s</td><td><span class="bien">✔</span> 111 s</td><td><span class="bien">✔</span> 301 s</td><td><strong>5/5</strong></td></tr><tr><td>Qwen4-35B 4 bits · Magnitude recién instalado</td><td><span class="mal">✖</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 268 s</td><td><span class="mal">✖</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 119 s</td><td><span class="bien">✔</span> 181 s</td><td><strong>3/5</strong></td></tr><tr><td>Qwen4-35B ISTA 3,25 bits · llama.cpp</td><td><span class="bien">✔</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 286 s</td><td><span class="bien">✔</span> 157 s</td><td><span class="bien">✔</span> 66 s</td><td><span class="bien">✔</span> 476 s</td><td><strong>5/5</strong></td></tr><tr><td>Qwen3.8-Flash-Next Coder 125B · Strata</td><td><span class="bien">✔</span> 900 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 281 s</td><td><span class="bien">✔</span> 263 s</td><td><span class="bien">✔</span> 134 s</td><td><span class="mal">✖</span> 900 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><strong>4/5</strong></td></tr><tr><td>Qwen3.6-35B · llama.cpp</td><td><span class="mal">✖</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 185 s</td><td><span class="bien">✔</span> 173 s</td><td><span class="mal">✖</span> 123 s</td><td><span class="mal">✖</span> 205 s</td><td><strong>2/5</strong></td></tr><tr><td>Bonsai 2.5 27B ternario · todo en GPU</td><td><span class="bien">✔</span> 595 s</td><td><span class="bien">✔</span> 452 s</td><td><span class="bien">✔</span> 300 s</td><td><span class="bien">✔</span> 124 s</td><td><span class="bien">✔</span> 414 s</td><td><strong>5/5</strong></td></tr><tr><td>Gemma 4 12B</td><td><span class="mal">✖</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 199 s</td><td><span class="bien">✔</span> 274 s</td><td><span class="bien">✔</span> 104 s</td><td><span class="bien">✔</span> 318 s</td><td><strong>4/5</strong></td></tr><tr><td>Qwen3.5-9B · con Hermes</td><td><span class="mal">✖</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 68 s</td><td><span class="bien">✔</span> 81 s</td><td><span class="bien">✔</span> 36 s</td><td><span class="mal">✖</span> 322 s</td><td><strong>3/5</strong></td></tr><tr><td>Qwen3.5-9B · con OpenCode</td><td><span class="mal">✖</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 315 s</td><td><span class="mal">✖</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 198 s</td><td><span class="mal">✖</span> 335 s</td><td><strong>2/5</strong></td></tr><tr><td>Nanbeige 4.3 3B</td><td><span class="mal">✖</span> 600 s <small title="Agotó el límite de tiempo">(corte)</small></td><td><span class="bien">✔</span> 356 s</td><td><span class="bien">✔</span> 260 s</td><td><span class="mal">✖</span> 273 s</td><td><span class="bien">✔</span> 438 s</td><td><strong>3/5</strong></td></tr></tbody></table></div>
+                <ul>
+<li>Con un modelo de 35B, <strong>la herramienta importa poco</strong>: las cuatro acertaron las cinco.</li>
+<li>Con un 9B sí se nota: Hermes acertó una más que OpenCode y tardó mucho menos.</li>
+<li>Lo que decide es el modelo. Qwen3.6 llegó a inventarse la función que no existía y dijo que ya estaba hecho.</li>
+<li>Cuidado al usarlos: un agente dejó un comando que no terminaba nunca al 100 % de CPU, y Pi ejecuta órdenes sin pedir permiso.
+Aquí todos corrieron encerrados, sin acceso a mi carpeta personal.</li>
+</ul>
+              </section>
+
+              <section id="modelos">
+                <h2>Modelos: calidad y velocidad</h2>
+                <p>Preguntas corregidas automáticamente, con temperatura 0: código que se ejecuta, redacción con restricciones,
+documentos, 42 preguntas para ver si inventa, uso de una herramienta de búsqueda, imágenes y razonamiento. Hay pocas preguntas por
+categoría: <strong>una sola mueve 10 o 12 puntos</strong>, así que las diferencias pequeñas son ruido.</p>
+                <div class="tabla"><table><thead><tr><th>Modelo</th><th>Código</th><th>Redacción</th><th>Documentos</th><th>No inventar</th><th>Herramienta</th><th>Imágenes</th><th>Razonar</th></tr></thead><tbody><tr><td>Qwen4-35B 4 bits</td><td>9/10</td><td>9/10</td><td>7/8</td><td>37/42</td><td>9/9</td><td>—</td><td>10/10</td></tr><tr><td>Qwen4-35B ISTA 3,25 bits</td><td>10/10</td><td>9/10</td><td>7/8</td><td>38/42</td><td>9/9</td><td>8/8</td><td>10/10</td></tr><tr><td>Qwen4-35B 2 bits</td><td>9/10</td><td>9/10</td><td>8/8</td><td>37/42</td><td>9/9</td><td>8/8</td><td>10/10</td></tr><tr><td>Qwen3.6-35B</td><td>9/10</td><td>10/10</td><td>6/8</td><td>40/42</td><td>9/9</td><td>8/8</td><td>10/10</td></tr><tr><td>Qwen3.8-Flash-Next Coder 125B</td><td>10/10</td><td>5/10</td><td>5/8</td><td>25/42</td><td>8/9</td><td>—</td><td>9/10</td></tr><tr><td>Bonsai 2.5 27B</td><td>9/10</td><td>8/10</td><td>8/8</td><td>33/42</td><td>9/9</td><td>8/8</td><td>10/10</td></tr><tr><td>Gemma 4 12B</td><td>10/10</td><td>9/10</td><td>8/8</td><td>36/42</td><td>8/9</td><td>8/8</td><td>10/10</td></tr><tr><td>Qwen3.5-9B</td><td>—</td><td>10/10</td><td>7/8</td><td>33/42</td><td>9/9</td><td>—</td><td>—</td></tr><tr><td>Nanbeige 4.3 3B</td><td>10/10</td><td>6/10</td><td>5/8</td><td>26/42</td><td>8/9</td><td>—</td><td>9/10</td></tr></tbody></table></div>
+                <div class="llm-rejilla"><figure><figcaption>Generar código <small>(tokens/s; más es mejor)</small></figcaption><div class="fila" title="Qwen4 4 bits · Strata: 55.9 tokens/s"><span class="nom">Qwen4 4 bits · Strata</span><span class="pista"><span class="barra s2" style="width:77.2%"></span></span><span class="val">55.9</span></div><div class="fila" title="Qwen4 4 bits · llama.cpp: 57.3 tokens/s"><span class="nom">Qwen4 4 bits · llama.cpp</span><span class="pista"><span class="barra s1" style="width:79.1%"></span></span><span class="val">57.3</span></div><div class="fila" title="Qwen4 ISTA: 31.4 tokens/s"><span class="nom">Qwen4 ISTA</span><span class="pista"><span class="barra s1" style="width:43.4%"></span></span><span class="val">31.4</span></div><div class="fila" title="Qwen3.6: 31.8 tokens/s"><span class="nom">Qwen3.6</span><span class="pista"><span class="barra s1" style="width:43.9%"></span></span><span class="val">31.8</span></div><div class="fila" title="Flash-Next 125B · Strata: 18.8 tokens/s"><span class="nom">Flash-Next 125B · Strata</span><span class="pista"><span class="barra s2" style="width:26.0%"></span></span><span class="val">18.8</span></div><div class="fila" title="Inkling 2 Mini: 17 tokens/s"><span class="nom">Inkling 2 Mini</span><span class="pista"><span class="barra s1" style="width:23.5%"></span></span><span class="val">17</span></div><div class="fila" title="Bonsai 27B: 29.3 tokens/s"><span class="nom">Bonsai 27B</span><span class="pista"><span class="barra s1" style="width:40.5%"></span></span><span class="val">29.3</span></div><div class="fila" title="Gemma 12B (ngram): 72.4 tokens/s"><span class="nom">Gemma 12B (ngram)</span><span class="pista"><span class="barra s1" style="width:100.0%"></span></span><span class="val">72.4</span></div><div class="fila" title="Nanbeige 3B: 43.3 tokens/s"><span class="nom">Nanbeige 3B</span><span class="pista"><span class="barra s1" style="width:59.8%"></span></span><span class="val">43.3</span></div></figure><figure><figcaption>Leer un documento de 5.000 tokens <small>(s; menos es mejor)</small></figcaption><div class="fila" title="Qwen4 4 bits · Strata: 3.83 s"><span class="nom">Qwen4 4 bits · Strata</span><span class="pista"><span class="barra s2" style="width:14.5%"></span></span><span class="val">3.83</span></div><div class="fila" title="Qwen4 4 bits · llama.cpp: 6.56 s"><span class="nom">Qwen4 4 bits · llama.cpp</span><span class="pista"><span class="barra s1" style="width:24.9%"></span></span><span class="val">6.56</span></div><div class="fila" title="Qwen4 ISTA: 9.53 s"><span class="nom">Qwen4 ISTA</span><span class="pista"><span class="barra s1" style="width:36.1%"></span></span><span class="val">9.53</span></div><div class="fila" title="Qwen3.6: 11.3 s"><span class="nom">Qwen3.6</span><span class="pista"><span class="barra s1" style="width:42.8%"></span></span><span class="val">11.3</span></div><div class="fila" title="Flash-Next 125B · Strata: 10.27 s"><span class="nom">Flash-Next 125B · Strata</span><span class="pista"><span class="barra s2" style="width:38.9%"></span></span><span class="val">10.27</span></div><div class="fila" title="Inkling 2 Mini: 26.38 s"><span class="nom">Inkling 2 Mini</span><span class="pista"><span class="barra s1" style="width:100.0%"></span></span><span class="val">26.38</span></div><div class="fila" title="Bonsai 27B: 9.74 s"><span class="nom">Bonsai 27B</span><span class="pista"><span class="barra s1" style="width:36.9%"></span></span><span class="val">9.74</span></div><div class="fila" title="Gemma 12B (ngram): 4.78 s"><span class="nom">Gemma 12B (ngram)</span><span class="pista"><span class="barra s1" style="width:18.1%"></span></span><span class="val">4.78</span></div><div class="fila" title="Nanbeige 3B: 3.61 s"><span class="nom">Nanbeige 3B</span><span class="pista"><span class="barra s1" style="width:13.7%"></span></span><span class="val">3.61</span></div></figure></div>
+              </section>
+
+              <section id="raspberry">
+                <h2>El siguiente paso: la Raspberry</h2>
+                <p>Todo esto es para un montaje que todavía no está hecho: una Raspberry Pi encendida todo el día que reciba las
+peticiones, despierte el portátil por red, espere a que el modelo responda y reenvíe la contestación. Los modelos se quedan en el portátil.
+Lo que falta por resolver no es la inteligencia artificial, sino despertar y volver a dormir el portátil de forma fiable.</p>
+              </section>
+
+              <section id="metodo">
+                <h2>Método y límites</h2>
+                <ul>
+<li>Versiones: llama.cpp b13335 y b13373 (incluye la 1.2.0), Strata 0.2.32, Magnitude 0.3.33, Pi 1.10.0, OpenCode 2.5.1,
+Qwen Code 0.30.2, Hermes 1.0.4, controlador NVIDIA 620.85. Portátil enchufado, en perfil de rendimiento.</li>
+<li>Velocidad medida desde el cliente, igual para todos. La primera medida de llama.cpp es de una sola vuelta; el resto, la mediana de dos.</li>
+<li>Agentes: <strong>una ejecución por casilla</strong>. Sirve para ver si algo funciona, no para ordenar resultados que quedan cerca.</li>
+<li>Mis correctores fallaron varias veces: un redondeo válido, avisos en inglés que no reconocían, un modelo que escribe «RESPUETA» sin la S y
+otro que contesta en inglés. Recalifiqué esos casos a mano y quedan marcados en los resultados.</li>
+<li>El rato con el portátil suspendido está descontado de los tiempos.</li>
+<li>El modelo de 125B contestó en inglés a la mitad de las preguntas en español; su nota de «no inventar» está leída a mano.</li>
+<li>No probado: varias semillas, proyectos grandes de verdad, batería, otras gráficas, ajustes finos ni contextos de más de 64k.</li>
+<li>Los programas cambian cada semana. Estas cifras valen para esas versiones y ese día.</li>
+</ul>
+              </section>
+
+              <section id="english" lang="en">
+                <h2>In English</h2>
+                <p>Local LLMs on a laptop with an <strong>RTX 4060 Laptop (8 GB VRAM) and 32 GB RAM</strong> (i7-13620H, Fedora 45),
+measured on 16 December 2026.</p>
+<ul>
+<li><strong>Best daily setup:</strong> Qwen4-35B-A3B (4-bit) on llama.cpp 1.2.0 with the MoE expert cache
+(<code>--moe-cache-mib 2500 --moe-cache-cpu-share 0.5</code>): 57 tok/s on code, about 24 GB of RAM still free, 5/5 agent tasks.</li>
+<li><strong>Strata vs llama.cpp:</strong> same generation speed (56 tok/s); Strata reads long prompts faster (3.8 s vs 6.6 s for 5k tokens)
+but leaves only about 6 GB of RAM free.</li>
+<li><strong>Magnitude:</strong> fastest prompt reading once given 64k context and the MTP drafter (3.2 s), slowest generation (33 tok/s).
+Out of the box it solved 3/5 agent tasks; tuned, 5/5.</li>
+<li><strong>Agent harnesses:</strong> Pi, OpenCode, Qwen Code and Hermes all solved 5/5 with Qwen4-35B. With Qwen3.5-9B, Hermes did better than OpenCode.</li>
+<li><strong>A 125B model</strong> (Qwen3.8-Flash-Next Coder) runs at 19 tok/s by streaming experts from the SSD; not worth it over Qwen4.</li>
+</ul>
+<p>Single laptop, one run per agent task and few questions per category: treat small differences as noise.
+Scripts and raw results are in the download above.</p>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <nav class="project-switcher" aria-label="Continuar navegando por proyectos">
+          <a href="/projects/personal/zepp-dashboard/"><span>Siguiente personal</span><strong>zepp-dashboard</strong><b aria-hidden="true">→</b></a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="shell footer-grid">
+        <div><p class="eyebrow">Contacto</p><h2>Si quieres contarme algo, escríbeme.</h2></div>
+        <ul class="contact-list" aria-label="Formas de contacto">
+          <li><a href="mailto:jorgesolanmorote@gmail.com">jorgesolanmorote@gmail.com</a></li>
+          <li><a href="https://github.com/J-solan">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jorge-solan/">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="shell footer-note"><span>Jorge Solán Morote</span><span>Portfolio personal · 2026</span></div>
+    </footer>
+  </body>
+</html>

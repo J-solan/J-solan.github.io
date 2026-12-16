@@ -208,5 +208,17 @@ window.PROJECTS = [
     image: "/assets/zepp-dashboard-panel.png",
     demo: "/zepp-dashboard/",
     technologies: ["Python", "SQLite", "FastAPI", "React", "TypeScript", "Recharts"]
+  },
+  {
+    id: "llm-local",
+    title: "Modelos de IA en local con una RTX 4060 de 8 GB",
+    summary: "Qué modelos, motores y agentes de código funcionan de verdad en un portátil con 8 GB de VRAM y 32 GB de RAM, medido con llama.cpp, Strata y Magnitude.",
+    category: "Personal",
+    year: 2026,
+    format: "Página de proyecto",
+    route: "/projects/personal/llm-local/",
+    featured: false,
+    order: 17,
+    technologies: ["llama.cpp", "Strata", "Qwen4", "Agentes de código", "Python"]
   }
 ];

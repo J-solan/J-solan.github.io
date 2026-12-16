@@ -12,7 +12,7 @@ Ahora estoy haciendo el máster de Data Science de la UOC. Mi TFM trata sobre re
 
 Quiero que el portfolio crezca conmigo y funcione como un pequeño baúl de trabajo. Aquí irán apareciendo proyectos del máster, experimentos personales y cosas que merezca la pena conservar o compartir.
 
-De momento contiene mi TFG sobre simulación de sensores SPAD, un renderizador hecho en Haskell, cuadernos de Análisis estadístico, Deep Learning y Aprendizaje automático, las prácticas de Tipología y ciclo de vida de los datos y zepp-dashboard, un proyecto personal con demo en vivo. Algunos proyectos tienen su propia página con contexto, código y documentación; otros se pueden consultar directamente como cuadernos HTML.
+De momento contiene mi TFG sobre simulación de sensores SPAD, un renderizador hecho en Haskell, cuadernos de Análisis estadístico, Deep Learning y Aprendizaje automático, las prácticas de Tipología y ciclo de vida de los datos, zepp-dashboard, un proyecto personal con demo en vivo, y un pequeño estudio sobre modelos de IA en local con una RTX 4060 de 8 GB. Algunos proyectos tienen su propia página con contexto, código y documentación; otros se pueden consultar directamente como cuadernos HTML.
 
 ## Contacto
 
